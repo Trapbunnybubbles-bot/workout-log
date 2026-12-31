@@ -96,6 +96,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px
 select.field{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 21px center,right 15px center;background-repeat:no-repeat;padding-right:40px}
 #chart{width:100%;height:210px;display:block;margin-top:12px;touch-action:pan-y}#chart text{fill:var(--soft);font-size:13px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88%;border-radius:20px 20px 0 0;background:var(--sheet);color:var(--ink);overflow:hidden}
+dialog:has(input,textarea,select){margin:0 auto auto;border-radius:0 0 20px 20px}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(0 0 0/.55)}
 .sh{padding:18px 16px 24px;overflow-y:auto}.sh h2{margin:0 0 6px;font-size:24px;font-weight:800}.sh .top{margin-bottom:8px}
 #toast{position:fixed;left:16px;right:16px;top:12px;max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:600;font-size:15px;z-index:9}#toast[hidden]{display:none}
@@ -320,7 +321,8 @@ const REPS={pullup:[[1,5,12,20,30],[1,3,7,14,22]],chinup:[[1,6,13,21,31],[1,3,8,
 const FX={};'squat:squat:1 fsquat:squat:.8 goblet:squat:.35 legpress:squat:1.7 hack:squat:1.2 bss:squat:.25 lunge:squat:.22 legext:squat:.6 calf:squat:1 scalf:squat:.7 abductor:squat:.7 kick:squat:.2 deadlift:deadlift:1 rdl:deadlift:.75 dbrdl:deadlift:.3 legcurl:deadlift:.4 gm:deadlift:.45 hipthrust:deadlift:1.05 bench:bench:1 incbench:bench:.8 cgbench:bench:.85 dbbench:bench:.4 incdb:bench:.35 chestm:bench:.95 fly:bench:.25 pec:bench:.75 skull:bench:.38 ohtri:bench:.35 pushdown:bench:.42 ohp:ohp:1 dbohp:ohp:.42 shoulderm:ohp:1.1 arnold:ohp:.36 lateral:ohp:.16 clateral:ohp:.14 rear:ohp:.16 facepull:ohp:.6 row:row:1 dbrow:row:.5 crow:row:1.05 tbar:row:1 chestrow:row:.9 lat:row:1 pullover:row:.5 shrug:row:.55 ccrunch:row:.9 bbcurl:bbcurl:1 curl:bbcurl:.42 hammer:bbcurl:.45 inccurl:bbcurl:.36 preacher:bbcurl:.85 ccurl:bbcurl:.9'.split(' ').forEach(x=>{const[a,b,c]=x.split(':');FX[a]=[b,+c]});
 const bws=()=>(P().bw||[]).slice().sort((a,b)=>a.t-b.t);
 const kg=()=>bws().at(-1)?.kg||0;
-const hasBody=()=>!!(kg()&&P().body);
+const hasBody=()=>!!(kg()&&P().body?.ref);
+const bodyDone=()=>!!(hasBody()&&P().body.cm&&P().body.age);
 const K=()=>unit()==='lb'?2.20462:1;
 const upw=v=>{const s=unit()==='lb'?(v<40?2.5:5):(v<20?1:2.5);return Math.ceil(v/s-1e-9)*s};
 const canRank=id=>!!(FX[id]||REPS[id]);
@@ -336,7 +338,7 @@ const inc=x=>unit()==='lb'?(/Shoulders|Biceps/.test(x.m)&&x.q!=='Barbell'?2.5:5)
 const startW=e=>{const x=ex(e.id),th=x.t==='w'&&stds(e.id);if(!th)return null;const l={beg:0,mid:1,adv:2}[P().plan?.level||S.f.level]??0,s=inc(x);
  const w=Math.floor(th[l]*.9/(1+((e.hi||10)+2)/30)/s)*s;return Math.max(w,x.q==='Barbell'?(unit()==='lb'?45:20):s)};
 /* daily protein and calories: 1.6 to 2.2 g per kg, with weight capped at a BMI of 25; Mifflin-St Jeor for energy */
-const fuel=()=>{if(!hasBody())return null;const b=P().body,k=kg(),m2=(b.cm/100)**2,pk=Math.min(k,25*m2),g=P().plan?.goal||S.f.goal,n=P().plan?.freq||P().plan?.days.length||S.f.days,r5=v=>Math.round(v/5)*5,o={p:[r5(pk*1.6),r5(pk*2.2)],g};
+const fuel=()=>{if(!bodyDone())return null;const b=P().body,k=kg(),m2=(b.cm/100)**2,pk=Math.min(k,25*m2),g=P().plan?.goal||S.f.goal,n=P().plan?.freq||P().plan?.days.length||S.f.days,r5=v=>Math.round(v/5)*5,o={p:[r5(pk*1.6),r5(pk*2.2)],g};
  if(b.age<18){o.note='Calorie targets are only shown for adults. While you’re still growing, eat regular full meals and don’t cut calories to train.';return o}
  const keep=(10*k+6.25*b.cm-5*b.age+(b.ref==='f'?-161:5))*(n>=6?1.65:n>=4?1.55:1.45);let d=g==='muscle'?250:g==='strength'?150:0;
  if(g==='fat'){if(k/m2<20)o.note='Your weight is already at the low end for your height, so this shows calories to hold it, not to lose more.';else d=-Math.min(500,keep*.2)}
@@ -370,7 +372,7 @@ const V={
 today(){const p=P().plan,ws=workouts(),m=mon(Date.now()),wk=ws.filter(w=>w.start>=+m),i=S.day??nextDay(),d=p?.days[i];
  return head('Workout log',ib('settings','gear','Settings'))+`<section class="hero">${PLATE}${d?`<p>Next up · day ${i%p.days.length+1} of ${p.days.length}</p><h2>${esc(d.n)}</h2><p>${plural(d.ex.length,'exercise')}, ${d.ex.reduce((a,e)=>a+e.sets,0)} sets, about ${Math.round(d.ex.reduce((a,e)=>a+e.sets*(e.rest+45),0)/300)*5} minutes</p><button class="b" data-a="startday" data-x="${i}">Start workout</button>`:`<h2>Find your training split</h2><p>Pick a goal and how many days you can train. You get a full week of workouts.</p><button class="b" data-a="tab" data-x="splits">Choose a split</button>`}</section>
  <p class="s" data-sync="quiet" style="margin-top:12px"></p>
- ${hasBody()?'':`<button class="row2" data-a="tab" data-x="body" style="margin-top:8px"><span><strong>Add your height and weight</strong><span class="s">Get starting weights, ranks and daily targets</span></span><span class="e">Add</span></button>`}
+ ${bodyDone()?'':`<button class="row2" data-a="tab" data-x="body" style="margin-top:8px"><span><strong>${kg()?'Finish your body details':'Add your height and weight'}</strong><span class="s">Get starting weights, ranks and daily targets</span></span><span class="e">Add</span></button>`}
  <h2>This week</h2><div class="week">${[0,1,2,3,4,5,6].map(k=>{const t=add(m,k),on=wk.some(w=>+day0(w.start)===+t);return`<div>${'MTWTFSS'[k]}<b class="${on?'on ':''}${+t===+day0(Date.now())?'now':''}"${on?' aria-label="Trained"':''}>${t.getDate()}</b></div>`}).join('')}</div>
  <p class="s" style="margin-top:12px">${p?`${wk.length} of ${p.days.length} workouts done`:plural(wk.length,'workout')+' done'}</p>
  ${d?`<h2>${esc(d.n)}</h2><div class="list">${d.ex.map(e=>{const l=last(e.id,Infinity);return`<div class="row2"><span><strong>${esc(ex(e.id).n)}</strong>${l?`<span class="s">Last time ${sText(l.sets[0],ex(e.id).t,l.w.unit)}</span>`:''}</span><span class="e">${rr(e)}</span></div>`}).join('')}</div><div class="two" style="margin-top:16px"><button class="b" data-a="days">Pick another day</button><button class="b" data-a="editplan">Edit split</button></div>`:''}
@@ -396,7 +398,7 @@ splits(){const f=S.f,p=P().plan,r=choose(f),pl=buildPlan(r.id,f.goal,f.level),c=
  <h2>Weekly sets per muscle</h2>${bars(c)}<p class="s" style="margin-top:10px">A set counts as half for the muscles that help. About 10 to 20 hard sets a week is a common target for growth; beginners need fewer.</p>
  <h2>Other splits</h2><div class="list">${oth.map(s=>`<details><summary><span>${s.n}<br><span class="s" style="font-weight:400">${s.d.length} days a week</span></span></summary><div><p style="font-size:15px;margin-bottom:12px">${s.why}</p><p class="s" style="margin-bottom:12px">${s.d.map(k=>D[k][0]).join(', ')}</p><button class="b" data-a="use" data-x="${s.id}">Use this split</button></div></details>`).join('')}</div>`},
 plan(){const p=P().plan;return `<div class="top"><h1>Edit split</h1><button class="b k sm" data-a="tab" data-x="today">Done</button></div><p class="s">${esc(p.n)}. Changes save as you make them.</p>${p.days.map((d,i)=>`<h2>${i+1}. ${esc(d.n)}</h2><div class="list">${d.ex.map((e,j)=>`<div class="row2"><button data-a="pex" data-x="${i},${j}" style="flex:1;text-align:left;min-height:44px"><strong>${esc(ex(e.id).n)}</strong><span class="s">${e.lo}–${e.hi} ${ex(e.id).t==='t'?'seconds':'reps'}, rest ${mmss(e.rest)}</span></button><span class="stp"><button data-a="pset" data-x="${i},${j},-1" aria-label="One set fewer">−</button><b>${e.sets}</b><button data-a="pset" data-x="${i},${j},1" aria-label="One set more">+</button></span></div>`).join('')}</div><button class="b" style="margin-top:12px" data-a="pick" data-x="plan,${i}">Add exercise</button>`).join('')}`},
-ranks(){const ws=workouts();if(!hasBody())return head('Ranks')+`<section class="ov">${md(3)}<div><h2>Iron to Diamond</h2><p>Every lift gets a rank from the weight you move for your size.</p></div></section><p style="margin:20px 0">Add your height and weight to see your ranks and the weight you need for the next one.</p><button class="b p" data-a="tab" data-x="body">Add height and weight</button>`;
+ranks(){const ws=workouts();if(!hasBody())return head('Ranks')+`<section class="ov">${md(3)}<div><h2>Iron to Diamond</h2><p>Every lift gets a rank from the weight you move for your size.</p></div></section><p style="margin:20px 0">Add your weight and choose men’s or women’s standards to see your ranks and the weight you need for the next one.</p><button class="b p" data-a="tab" data-x="body">Add your details</button>`;
  const ids=[...LIB,...[]].map(e=>e.id).filter(canRank),rk=ids.map(id=>[id,rank(id,ws)]).filter(a=>a[1]).sort((a,b)=>b[1].t+b[1].p-a[1].t-a[1].p),need=3-rk.length,av=rk.reduce((a,[,k])=>a+(k.t===5?5:k.t+k.p),0)/(rk.length||1),t=Math.floor(av+1e-6);
  const un=[...new Set([...(P().plan?.days.flatMap(d=>d.ex.map(e=>e.id))||[]),'squat','bench','deadlift','ohp','row','pullup'])].filter(id=>canRank(id)&&!rk.some(a=>a[0]===id));
  return head('Ranks')+`<section class="ov">${md(need>0?-1:t)}<div><p>Overall rank</p><h2>${need>0?'Unranked':RN[t]}</h2><p>${need>0?`Log ${plural(need,'more lift')} to get your overall rank.`:t===5?'Top rank on every lift.':`${Math.floor((av-t)*100)}% of the way to ${RN[t+1]}, averaged over ${rk.length} lifts.`}</p></div></section>
@@ -404,16 +406,15 @@ ranks(){const ws=workouts();if(!hasBody())return head('Ranks')+`<section class="
  ${un.length?`<h2>Not ranked yet</h2><div class="list">${un.map(id=>`<button class="row2" data-a="rank" data-x="${id}">${md(-1)}<span style="flex:1"><strong>${ex(id).n}</strong><span class="s">Bronze at ${REPS[id]?plural(stds(id)[0],'rep'):wFor(stds(id)[0],5)+' '+each(ex(id))+' × 5'}</span></span></button>`).join('')}</div>`:''}
  <button class="b" style="margin-top:16px" data-a="pick" data-x="rank">Look up another exercise</button>
  <p class="s" style="margin-top:16px">Ranks are a guide, based on commonly used strength standards for ${P().body.ref==='f'?'women':'men'} at ${Math.round(kg()*K())} ${unit()}. Free-weight ranks are the most reliable; machines differ from gym to gym. Sets of 1 to 12 reps count toward weighted lifts.</p>`},
-body(){const b=P().body||{},w=kg(),lb=unit()==='lb',inch=b.cm?Math.round(b.cm/2.54):null,f=fuel(),pts=bwPts();
+body(){const b=P().body||{},w=kg(),lb=unit()==='lb',inch=b.cm?Math.round(b.cm/2.54):null,f=fuel(),pts=bwPts(),D=S.bf||{},V=(i,v)=>esc(D[i]??v);
  return `<div class="top"><h1>Your body</h1><button class="b sm" data-a="tab" data-x="today">Done</button></div>
  ${seg('bunit',[['lb','Pounds and feet'],['kg','Kilograms and cm']],unit())}
- <label class="lab" for="bw">Weight today (${unit()})</label><input class="field" id="bw" inputmode="decimal" autocomplete="off" value="${w?Math.round(w*K()*10)/10:''}">
- ${lb?`<div class="two"><div><label class="lab" for="hf">Height, feet</label><input class="field" id="hf" inputmode="numeric" autocomplete="off" value="${inch?Math.floor(inch/12):''}"></div><div><label class="lab" for="hi">Inches</label><input class="field" id="hi" inputmode="numeric" autocomplete="off" value="${inch?inch%12:''}"></div></div>`:`<label class="lab" for="hc">Height (cm)</label><input class="field" id="hc" inputmode="numeric" autocomplete="off" value="${b.cm?Math.round(b.cm):''}">`}
- <label class="lab" for="ag">Age</label><input class="field" id="ag" inputmode="numeric" autocomplete="off" value="${b.age||''}">
- <label class="lab" for="rf">Strength standards to rank against</label><select class="field" id="rf"><option value="">Choose one</option><option value="m"${b.ref==='m'?' selected':''}>Men’s</option><option value="f"${b.ref==='f'?' selected':''}>Women’s</option></select>
+ <label class="lab" for="bw">Weight today (${unit()})</label><input class="field" id="bw" inputmode="decimal" autocomplete="off" value="${V('bw',w?Math.round(w*K()*10)/10:'')}">
+ ${lb?`<div class="two"><div><label class="lab" for="hf">Height, feet</label><input class="field" id="hf" inputmode="numeric" autocomplete="off" value="${V('hf',inch?Math.floor(inch/12):'')}"></div><div><label class="lab" for="hi">Inches</label><input class="field" id="hi" inputmode="numeric" autocomplete="off" value="${V('hi',inch?inch%12:'')}"></div></div>`:`<label class="lab" for="hc">Height (cm)</label><input class="field" id="hc" inputmode="numeric" autocomplete="off" value="${V('hc',b.cm?Math.round(b.cm):'')}">`}
+ <p class="s" style="margin-top:18px">Only your weight is needed to save. Height and age add daily targets, and the standards below turn on ranks.</p><label class="lab" for="ag">Age</label><input class="field" id="ag" inputmode="numeric" autocomplete="off" value="${V('ag',b.age||'')}">
+ <label class="lab" for="rf">Strength standards to rank against</label><select class="field" id="rf"><option value="">Choose one</option><option value="m"${(D.rf??b.ref)==='m'?' selected':''}>Men’s</option><option value="f"${(D.rf??b.ref)==='f'?' selected':''}>Women’s</option></select>
  <p id="be" class="tip" role="alert" hidden></p><button class="b p" style="margin-top:18px" data-a="bodysave">Save</button>
- ${f?`<h2>Daily targets</h2><div class="kp" style="grid-template-columns:1fr 1fr"><div><b>${f.p[0]}–${f.p[1]} g</b><span class="s">protein</span></div>${f.c?`<div><b>${big(f.c)}</b><span class="s">calories${f.d>0?', a small surplus':f.d<0?', a moderate deficit':', to hold your weight'}</span></div>`:''}</div>${f.note?`<p class="tip">${f.note}</p>`:''}<p class="s" style="margin-top:10px">Estimates for your goal, ${GOALS[f.g].n.toLowerCase()}. Follow your doctor’s advice over these if you have a health condition or are pregnant.</p>
- <h2>Body weight</h2>${pts.length>1?'<p class="s" id="cap"></p><svg id="chart" data-k="bw" role="img" aria-label="Body weight over time"></svg>':'<p class="s">Update your weight now and then to see a chart.</p>'}<div class="list" style="margin-top:12px">${pts.slice().reverse().slice(0,10).map(p=>`<div class="row2"><span>${fd(p.t,{month:'short',day:'numeric',year:'numeric'})}</span><strong>${p.s}</strong>${pts.length>1?ib('bwdel','x','Delete this entry',p.t):''}</div>`).join('')}</div>`:''}`},
+ ${f?`<h2>Daily targets</h2><div class="kp" style="grid-template-columns:1fr 1fr"><div><b>${f.p[0]}–${f.p[1]} g</b><span class="s">protein</span></div>${f.c?`<div><b>${big(f.c)}</b><span class="s">calories${f.d>0?', a small surplus':f.d<0?', a moderate deficit':', to hold your weight'}</span></div>`:''}</div>${f.note?`<p class="tip">${f.note}</p>`:''}<p class="s" style="margin-top:10px">Estimates for your goal, ${GOALS[f.g].n.toLowerCase()}. Follow your doctor’s advice over these if you have a health condition or are pregnant.</p>`:''}${pts.length?`<h2>Body weight</h2>${pts.length>1?'<p class="s" id="cap"></p><svg id="chart" data-k="bw" role="img" aria-label="Body weight over time"></svg>':'<p class="s">Update your weight now and then to see a chart.</p>'}<div class="list" style="margin-top:12px">${pts.slice().reverse().slice(0,10).map(p=>`<div class="row2"><span>${fd(p.t,{month:'short',day:'numeric',year:'numeric'})}</span><strong>${p.s}</strong>${pts.length>1?ib('bwdel','x','Delete this entry',p.t):''}</div>`).join('')}</div>`:''}`},
 history(){const ws=workouts();let m='';return head('History')+(ws.length?ws.map(w=>{const k=fd(w.start,{month:'long',year:'numeric'}),h=k!==m?`${m?'</div>':''}<h2>${k}</h2><div class="list">`:'';m=k;return h+wRow(w)}).join('')+'</div>':`<p style="margin-bottom:20px">Finished workouts show up here, with every set, rep and weight.</p><button class="b p" data-a="tab" data-x="today">Go to today’s workout</button>`)},
 progress(){const ws=workouts();if(!ws.length)return head('Progress')+`<p style="margin-bottom:20px">Finish a workout to see your strength, weekly sets and records.</p><button class="b p" data-a="tab" data-x="today">Go to today’s workout</button>`;
  const m=+mon(Date.now()),wk=ws.filter(w=>w.start>=m),cnt={};for(const w of ws)for(const e of w.ex)if(best(e,w))cnt[e.id]=(cnt[e.id]||0)+1;
@@ -425,6 +426,7 @@ progress(){const ws=workouts();if(!ws.length)return head('Progress')+`<p style="
  ${pts.length>1?'<svg id="chart" role="img" aria-label="Estimated one-rep max over time"></svg>':'<p class="tip">Log this lift once more to start a chart.</p>'}
  <details><summary>Every session</summary><div>${pts.slice().reverse().map(p=>`<div class="li"><span>${fd(p.t,{month:'short',day:'numeric',year:'numeric'})}</span><span>${p.s} · ${Math.round(p.v)} ${unit()}</span></div>`).join('')}</div></details>`:''}
  <h2>Sets per muscle this week</h2>${bars(muscleSets(wk.flatMap(w=>w.ex.map(e=>[e.id,good(e).length]))))}<p class="s" style="margin-top:10px">A set counts as half for the muscles that help. Warm-ups don’t count.</p>`}};
+const bnum=v=>num(String(v??'').replace(/[^0-9.,]/g,''));
 const bwPts=()=>bws().map(b=>{const v=Math.round(b.kg*K()*10)/10;return{t:b.t,v,s:v+' '+unit()}});
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const series=id=>workouts().reverse().flatMap(w=>{let b=null;for(const e of w.ex)if(e.id===id&&ex(id).t==='w')for(const s of good(e)){const v=e1(cv(s.w,w.unit),s.r);if(v>(b?.v||0))b={v,t:w.start,s:sText(s,'w',w.unit)}}return b?[b]:[]});
@@ -498,13 +500,17 @@ days(){const p=P().plan;sheet(sheetHead('Pick a day')+`<div class="list">${p.day
 setday(x){S.day=+x;shut();render();$('m').scrollTop=0},
 startday(x){const p=P().plan,d=p.days[+x];begin({n:d.n,plan:p.key,day:+x,ex:d.ex.map(mkEx)})},
 empty(){begin({n:'Workout',ex:[]})},
-bunit(x){A.unit(x);shut()},
-bodysave(){const n=i=>num($(i)?.value??''),bad=(t,i)=>{$('be').textContent=t;$('be').hidden=false;$(i).focus()},lb=unit()==='lb',k=(n('bw')||0)/K(),cm=lb?((n('hf')||0)*12+(n('hi')||0))*2.54:n('hc')||0,age=Math.round(n('ag')||0),ref=$('rf').value;
- if(k<25||k>350)return bad('Enter your weight in '+(lb?'pounds.':'kilograms.'),'bw');if(cm<120||cm>230)return bad('Check your height.',lb?'hf':'hc');if(age<13||age>100)return bad('Enter your age, from 13 to 100.','ag');if(!ref)return bad('Choose which standards to rank against.','rf');
+bunit(x){const o=unit();if(x===o)return;const D=S.bf,n=i=>bnum(D?.[i]);
+ if(D){const f=x==='lb'?2.20462:1/2.20462;if(n('bw'))D.bw=String(Math.round(n('bw')*f*10)/10);
+  if(x==='kg'&&(D.hf!=null||D.hi!=null)){const c=((n('hf')??num($('hf').value)??0)*12+(n('hi')??num($('hi').value)??0))*2.54;if(c)D.hc=String(Math.round(c));delete D.hf;delete D.hi}
+  else if(x==='lb'&&n('hc')){const i=Math.round(n('hc')/2.54);D.hf=String(Math.floor(i/12));D.hi=String(i%12);delete D.hc}}
+ A.unit(x);shut()},
+bodysave(){const n=i=>bnum($(i)?.value),bad=(t,i)=>{$('be').textContent=t;$('be').hidden=false;$(i).focus()},lb=unit()==='lb',k=(n('bw')||0)/K(),cm=lb?((n('hf')||0)*12+(n('hi')||0))*2.54:n('hc')||0,age=Math.round(n('ag')||0),ref=$('rf').value;
+ if(k<25||k>350)return bad('Enter your weight in '+(lb?'pounds, like 180.':'kilograms, like 80.'),'bw');if(cm&&(cm<120||cm>230))return bad('Check your height, or leave it empty.',lb?'hf':'hc');if(age&&(age<13||age>100))return bad('Enter an age from 13 to 100, or leave it empty.','ag');
  const old=bws(),d=+day0(Date.now()),same=Math.abs(k-kg())<.03,list=same&&old.length?old:[...old.filter(b=>+day0(b.t)!==d),{t:Date.now(),kg:Math.round(k*100)/100}].slice(-500);
- setP({body:{cm:Math.round(cm*10)/10,age,ref},bw:list});render();toast('Saved. Your weights and ranks are updated.')},
+ S.bf=null;document.activeElement?.blur();setP({body:{cm:Math.round(cm*10)/10||null,age:age||null,ref:ref||null},bw:list});render();toast(ref?'Saved. Your weights and ranks are updated.':'Weight saved. Choose standards to turn on ranks.')},
 bwdel(x){const o=bws();setP({bw:o.filter(b=>b.t!==+x)});render();toast('Entry deleted',()=>setP({bw:o}))},
-rank(x){const th=stds(x),k=rank(x),e=ex(x),rp=REPS[x];if(!th){shut();S.tab='ranks';toast(canRank(x)?'Add your height and weight first':'There are no ranks for this exercise');return render()}
+rank(x){const th=stds(x),k=rank(x),e=ex(x),rp=REPS[x];if(!th){shut();S.tab='ranks';toast(canRank(x)?'Add your weight and standards first':'There are no ranks for this exercise');return render()}
  sheet(sheetHead(esc(e.n))+`<div class="rk" style="font-size:17px">${md(k?k.t:-1)}<span>${k?`${RN[k.t]}, ${rp?plural(k.v,'rep'):`estimated max ${Math.round(k.v)} ${unit()}`}`:'Not ranked yet'}</span></div><table class="rt"><thead><tr><th>Rank</th>${rp?'<th>Reps in one set</th>':'<th>1 rep</th><th>5 reps</th><th>10 reps</th>'}</tr></thead><tbody>${RN.map((n,t)=>`<tr${k?.t===t?' class="me"':''}><td>${md(t)}${n}</td>${t?(rp?[th[t-1]]:[1,5,10].map(q=>wFor(th[t-1],q))).map(v=>`<td>${v}</td>`).join(''):`<td colspan="3">Any logged set</td>`}</tr>`).reverse().join('')}</tbody></table><p class="s" style="margin-top:12px">${rp?'Added weight counts as extra reps.':`Weights in ${each(e)}${e.q==='Barbell'?', including the bar':''}.`}</p>`)},
 weights(x){S.wx=+x;sheet(wsheet(+x))},
 wstep(x){const[i,j,d]=nums(x),w=cur(),e=w.ex[i],s=e.sets[j],st=inc(ex(e.id)),q=s.w??(s.wu?0:ph(e,e.sets.slice(0,j).filter(a=>!a.wu).length,w,hint(e,w)).w)??0;s.w=Math.max(0,Math.round((q+d*st)*100)/100);touch();$('sh').innerHTML=wsheet(i);$(`ww${i}_${j}`).parentNode.children[d>0?3:1].focus()},
@@ -570,6 +576,7 @@ async copycsv(){try{await navigator.clipboard.writeText(csv());shut();toast('Cop
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x??'')});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(t.id==='q')return pickList();
+ if(/^(bw|hf|hi|hc|ag|rf)$/.test(t.id)){(S.bf??={})[t.id]=t.value;return}
  if(d.s){const[i,j,k]=d.s.split(','),x=cur().ex[i];x.sets[j][k]=num(t.value);if(k==='r'&&ex(x.id).t!=='c'&&x.sets[j].r)x.sets[j].r=Math.round(x.sets[j].r);touch();
   if($('bar'+i)&&k==='w')$('bar'+i).innerHTML=plates(x.sets[j].w??+t.placeholder);return}
  if(d.note){cur().ex[d.note].note=t.value;touch()}
@@ -581,11 +588,11 @@ document.addEventListener('focusin',e=>{if(e.target.dataset?.s)e.target.select()
 let dl=null;
 const start=d=>{
  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S.uid=o.uid;S.docs=o.docs||{};S.dirty=new Set(o.dirty);S.rest=o.rest}}catch{}
- if(d?.tab){S.tab=d.tab;S.edit=d.edit||null;S.f=d.f||S.f;for(const k in d.docs||{})if(!S.docs[k]||d.docs[k].u>S.docs[k].u){S.docs[k]=d.docs[k];S.dirty.add(k)}}
+ if(d?.tab){S.tab=d.tab;S.edit=d.edit||null;S.f=d.f||S.f;S.bf=d.bf||null;for(const k in d.docs||{})if(!S.docs[k]||d.docs[k].u>S.docs[k].u){S.docs[k]=d.docs[k];S.dirty.add(k)}}
  const g=P().plan;if(g&&!d?.f)S.f={goal:g.goal,days:g.freq||g.days.length,level:g.level,style:g.style||'auto'};
  if(Object.keys(S.docs).length)S.ready=true;
  render();connect();window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{})};
-window.claude?.hot?.snapshot(()=>({tab:S.tab,edit:S.edit,f:S.f,docs:clone(S.docs)}));
+window.claude?.hot?.snapshot(()=>({tab:S.tab,edit:S.edit,f:S.f,bf:S.bf,docs:clone(S.docs)}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
