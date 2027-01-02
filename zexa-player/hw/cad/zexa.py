@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zexa USB-stick MP3 player enclosure, rev A concept. Millimetres.
+"""Zexa USB-stick MP3 player enclosure, rev B concept (Bluetooth). Millimetres.
 Run: python3 hw/cad/zexa.py   -> STEP + STL in hw/cad/out, shared assembly coordinates.
 X = length (plug to -X, body left end at 0), Y = width, Z = thickness (front = +Z).
 Sources/status of interface dimensions: interfaces.csv. "ASSUMED" = confirm before making.
@@ -12,13 +12,13 @@ OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
 # ---- Envelope (design) ----
-L, W, T = 80.0, 25.0, 12.4
+L, W, T = 92.0, 25.0, 12.4
 CAP_L = 17.0              # cap length beyond x=0
 R_PLAN, R_EDGE = 9.0, 3.0 # plan corner radius, edge fillet
 WALL, SPLIT = 1.5, T / 2
 SEAM_R, CAP_GAP = 0.4, 0.15
 # ---- Cited parts ----
-ESP = (20.5, 15.4, 2.4); ESP_PCB, ESP_ANT = 0.8, 5.05
+ESP = (13.2, 19.0, 2.4); ESP_PCB, ESP_ANT = 0.8, 5.4   # ESP32-MINI-1 across the board, antenna at +Y
 JACK = (14.5, 6.0, 5.0); JACK_BARREL, JACK_OD, JACK_ID, JACK_AXIS = 2.5, 5.0, 3.6, 2.5
 JACK_TERM_W, JACK_TERM_REAR = 9.0, 2.0
 USB = (18.8, 12.0, 4.5); USB_PROJ, USB_TOP, PCB_T = 15.05, 3.07, 1.2
@@ -26,7 +26,7 @@ USB = (18.8, 12.0, 4.5); USB_PROJ, USB_TOP, PCB_T = 15.05, 3.07, 1.2
 SDS = (14.0, 15.2, 1.83)          # microSD socket
 CARD = (11.0, 15.0, 0.7)          # microSD card, contact-end thickness
 OLED = (30.0, 11.5, 1.5); ACTIVE = (22.4, 5.6)
-BATT = (30.5, 19.0, 3.2)          # LiPo pouch
+BATT = (29.5, 19.0, 3.2)          # LiPo pouch
 SW = (3.0, 2.5, 1.6)              # Omron B3U-1000P, plan size from the KiCad footprint, height ASSUMED
 POST_GAP = 0.1
 # ---- Z stack, bottom to top ----
@@ -42,9 +42,11 @@ Z_BATT = Z_PT + 0.2               # adhesive
 assert Z_OLED - (Z_BATT + BATT[2]) >= 0.45   # pouch swelling room
 # ---- Plan positions ----
 PCB_X0, PCB_X1, PCB_HW = 1.8, L - 2.6, 9.9
-OLED_X, WIN = 25.0, (28.0, 9.6, 1.4); WIN_R, WIN_CLR = 3.0, 0.1
-RING_X, RING_OD, RING_ID, CLR_BTN, PROUD = 51.5, 15.0, 7.2, 0.2, 0.4
-ESP_X0, BATT_X0, SD_X = 12.2, 12.2, 51.0
+OLED_X, WIN = 28.0, (28.0, 9.6, 1.4); WIN_R, WIN_CLR = 3.0, 0.1
+RING_X, RING_OD, RING_ID, CLR_BTN, PROUD = 63.5, 15.0, 7.2, 0.2, 0.4
+ESP_X0, BATT_X0, SD_X = 45.3, 11.8, 34.0
+ESP_Y0 = -9.1
+assert ESP_X0 - (BATT_X0 + BATT[0]) >= 3.9   # battery stays clear of the antenna end
 CARD_OUT = -1.48              # inserted card sits this far inside the outer face; push-push socket
 SCREWS = [(x, s * 8.0) for x in (9.6, L - 9.6) for s in (1, -1)]
 BOSS_D, PILOT, SHANK, HEAD_D, CBORE, CB_DEP, SCR_L = 3.8, 1.3, 1.9, 2.8, 3.2, 1.3, 8.0
@@ -98,7 +100,7 @@ for x, y in SCREWS:
     bot = bot.cut(cyl(x, y, SHANK, -1, T)).cut(cyl(x, y, CBORE, -1, CB_DEP))
 Z_CARD = Z_PB - SDS[2] / 2 - CARD[2] / 2
 slot = box(SD_X - 6, SD_X + 6, -W / 2 - 1, -W / 2 + WALL + .3, Z_CARD - .3, Z_CARD + CARD[2] + .3).edges("|Y").fillet(.5)
-LED = (37.0, 3.7)
+LED = (22.3, 3.7)
 led = cq.Workplane("XZ").center(*LED).circle(.5).extrude(-5).translate((0, W / 2 - 3.5, 0))
 scoop = cyl(SD_X, -W / 2 - 5.2, 15, 0, SPLIT - .6).intersect(box(0, L, -20, 20, 1.2, SPLIT))
 P["shell_bottom"] = bot.cut(scoop).cut(slot).cut(led)
@@ -178,8 +180,8 @@ P["sd_socket"] = box(SD_X - SDS[0] / 2, SD_X + SDS[0] / 2, -9.35, -9.35 + SDS[1]
     box(SD_X - 5.6, SD_X + 5.6, -20, ycard + CARD[1] + .8, Z_CARD - .1, Z_CARD + CARD[2] + .1))
 P["battery"] = box(BATT_X0, BATT_X0 + BATT[0], -BATT[1] / 2, BATT[1] / 2, Z_BATT, Z_BATT + BATT[2]).edges("|X").fillet(1.0)
 P["oled"] = box(OLED_X - OLED[0] / 2, OLED_X + OLED[0] / 2, -OLED[1] / 2, OLED[1] / 2, Z_OLED, Z_OLED + OLED[2])
-P["esp32"] = box(ESP_X0, ESP_X0 + ESP[0], -ESP[1] / 2, ESP[1] / 2, Z_PB - ESP_PCB, Z_PB).union(
-    box(ESP_X0 + .6, ESP_X0 + ESP[0] - ESP_ANT - .3, -ESP[1] / 2 + .6, ESP[1] / 2 - .6, Z_PB - ESP[2], Z_PB - ESP_PCB))
+P["esp32"] = box(ESP_X0, ESP_X0 + ESP[0], ESP_Y0, ESP_Y0 + ESP[1], Z_PB - ESP_PCB, Z_PB).union(
+    box(ESP_X0 + .62, ESP_X0 + ESP[0] - .62, ESP_Y0 + .62, ESP_Y0 + ESP[1] - ESP_ANT - .6, Z_PB - ESP[2], Z_PB - ESP_PCB))
 sw = None
 for dx, dy in ((0, 0), (6.5, 0), (-6.5, 0), (0, 6.5), (0, -6.5)):
     a, b_ = (SW[1], SW[0]) if dx else (SW[0], SW[1])

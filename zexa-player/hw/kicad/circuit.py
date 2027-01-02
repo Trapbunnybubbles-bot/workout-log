@@ -4,8 +4,7 @@ g = 2.54
 block('USB plug and ESD', 12, 14, 118, 82, 'USB1061 is OBSOLETE: pick a current mid-mount plug before ordering.')
 part('Connector', 'USB_A', 'J1', 'USB-A plug', 30.48, 45.72, {'1': 'VBUS', '2': 'USB_CON_N', '3': 'USB_CON_P', '4': 'GND', 'SH': '-'}, fp='Zexa:USB_A_Plug_GCT_USB1061_MidMount', extra={'MPN': 'USB1061-GF-L-A'}, rp=(25.4, 34.5, 'left'), vp=(25.4, 36.8, 'left'))
 wire((27.94, 55.88), (27.94, 58.42), (30.48, 58.42)); junction(30.48, 58.42)
-part('Power_Protection', 'USBLC6-2SC6', 'U1', 'USBLC6-2SC6', 78.74, 43.18, {'1': 'USB_CON_N', '3': 'USB_CON_P', '6': 'USB_ESD_N', '4': 'USB_ESD_P', '5': 'VBUS', '2': 'GND'}, fp='Package_TO_SOT_SMD:SOT-23-6', rp=(83.8, 50.8, 'left'), vp=(83.8, 53.2, 'left'))
-R('R1', '22', 60.96, 66.04, 'USB_ESD_P', 'USB_DP', 90); R('R2', '22', 93.98, 66.04, 'USB_ESD_N', 'USB_DM', 90)
+part('Power_Protection', 'USBLC6-2SC6', 'U1', 'USBLC6-2SC6', 78.74, 43.18, {'1': 'USB_CON_P', '3': 'USB_CON_N', '6': 'USB_DP', '4': 'USB_DM', '5': 'VBUS', '2': 'GND'}, fp='Package_TO_SOT_SMD:SOT-23-6', rp=(83.8, 50.8, 'left'), vp=(83.8, 53.2, 'left'))
 # ---------------- 2 charger and power path ----------------
 block('Battery charger and power path', 122, 14, 268, 82, 'Charge 1000/10k = 100 mA. Q1 connects the battery when USB is absent; D3 carries the load while Q1 turns on. Use a protected cell.')
 C('C1', '4.7u', 130.81, 40.64, 'VBUS', big=True)
@@ -38,13 +37,12 @@ for i, (n, x) in enumerate((('VBUS', 284.48), ('VSYS', 302.26), ('+3V3A', 320.04
     if n == 'GND': wire((x, 68.58), (x, 71.12)); flag(x, 68.58); rail(n, x, 71.12)
     else: wire((x, 66.04), (x + 7.62, 66.04)); rail(n, x, 66.04); flag(x + 7.62, 66.04)
 # ---------------- 4 MCU ----------------
-block('ESP32-S3 controller (radio off)', 12, 86, 158, 196, 'Flash over USB. To recover a bad image: hold PLAY and briefly short TP3 (EN) to TP4. IO3, IO45, IO46 straps stay at their defaults.')
+block('ESP32 controller with Bluetooth', 12, 86, 158, 196, 'First firmware: 3.3 V serial adapter on TP1, TP2, TP4; hold PLAY, touch TP3 to TP4. Later updates: a file on the card.')
 mx, my = 76.2, 139.7
-N = {'3': '+3V3', '45': 'ESP_EN', '4': 'BTN_PLAY', '5': 'VBAT_SENSE', '6': 'USB_DET', '15': 'I2S_BCLK', '16': 'I2S_WCLK', '17': 'I2S_DIN', '9': 'BTN_VOLDN', '10': 'BTN_PREV', '11': 'BTN_NEXT', '12': 'I2C_SDA', '13': 'I2C_SCL', '14': 'DAC_nRST',
-     '23': 'USB_DM', '24': 'USB_DP', '28': 'SD_DET', '29': 'SD_D2', '31': 'SD_D3', '32': 'SD_CMD', '33': 'SD_CLK_R', '34': 'SD_D0', '35': 'SD_D1', '38': 'BTN_VOLUP', '39': 'UART_TX', '40': 'UART_RX'}
-for k in ('7', '8', '36', '37', '18', '19', '20', '21', '22', '25', '26', '27', '30', '41', '44'): N[k] = None
-N['1'] = 'GND'
-part('RF_Module', 'ESP32-S3-MINI-1', 'U5', 'ESP32-S3-MINI-1-N8', mx, my, N, fp='Zexa:ESP32-S3-MINI-1_RadioOff', extra={'MPN': 'ESP32-S3-MINI-1-N8'}, rp=(mx + 4, my - 32.5, 'left'), vp=(mx + 4, my - 30.2, 'left'))
+N = {'3': '+3V3', '1': 'GND', '8': 'ESP_EN', '21': 'BTN_PLAY', '11': 'BTN_PREV', '29': 'BTN_VOLDN', '22': 'BTN_NEXT', '30': 'BTN_VOLUP', '9': 'USB_DET', '10': 'VBAT_SENSE', '7': 'SD_DET',
+     '34': 'I2C_SDA', '33': 'I2C_SCL', '36': 'UART_TX', '35': 'UART_RX', '16': 'SD_CLK_R', '19': 'SD_CMD', '20': 'SD_D0', '32': 'SD_PWR', '31': 'RD_nRST', '14': 'I2S_BCLK', '13': 'I2S_WCLK', '15': 'I2S_DIN', '12': 'DAC_nRST'}
+for k in ('4', '5', '6', '17', '18', '25', '26'): N[k] = None
+part('Zexa', 'ESP32-MINI-1', 'U5', 'ESP32-MINI-1-N4', mx, my, N, fp='Zexa:ESP32-MINI-1', extra={'MPN': 'ESP32-MINI-1-N4'}, rp=(mx + 4, my - 37, 'left'), vp=(mx + 4, my - 34.8, 'left'))
 C('C8', '22u', 22.86, 104.14, '+3V3', big=True); C('C9', '100n', 36.83, 104.14, '+3V3')
 R('R6', '10k', 22.86, 132.08, '+3V3', 'ESP_EN'); C('C10', '1u', 36.83, 134.62, 'ESP_EN'); R('R7', '10k', 22.86, 165.1, '+3V3', 'BTN_PLAY')
 def divider(x, y, rt, vt, rb, vb, top, mid):
@@ -81,25 +79,49 @@ jp = {'S': 'GND', 'R': 'HP_R', 'T': 'HP_L'}
 for k, (yy) in {'T': 109.22, 'R': 111.76, 'S': 114.3}.items():
     wire((300.99, yy), (295.91, yy)); (rail if k == 'S' else lambda n, x, y: label(n, x, y, 180))(jp[k], 295.91, yy)
 # ---------------- 6 microSD ----------------
-block('microSD card', 322, 86, 408, 196, '4-bit SD bus for fast USB copying.')
+block('microSD card', 322, 86, 408, 196, 'ESP32 plays over 1 bit, the USB reader copies over 4 bits. IO13 must stay free.')
 sx, sy = 373.38, 116.84
 part('Connector', 'Micro_SD_Card_Det_Hirose_DM3AT', 'J4', 'DM3AT-SF-PEJM5', sx, sy, {'1': 'SD_D2', '2': 'SD_D3', '3': 'SD_CMD', '4': '-', '5': 'SD_CLK', '6': '-', '7': 'SD_D0', '8': 'SD_D1', '10': 'SD_DET', '9': '-', 'SH': 'GND'}, fp='Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5', extra={'MPN': 'DM3AT-SF-PEJM5'}, rp=(sx - 18, sy - 21.6, 'left'), vp=(sx - 18, sy - 19.4, 'left'))
 px = sx - 22.86
-wire((px, sy - 2.54), (px - 20.32, sy - 2.54)); rail('+3V3', px - 20.32, sy - 2.54)
+wire((px, sy - 2.54), (px - 20.32, sy - 2.54)); rail('+3V3SD', px - 20.32, sy - 2.54)
 wire((px, sy + 2.54), (px - 20.32, sy + 2.54)); rail('GND', px - 20.32, sy + 2.54)
 wire((px, sy + 12.7), (px - 20.32, sy + 12.7)); rail('GND', px - 20.32, sy + 12.7)
-for i, (r, n) in enumerate((('R17', 'SD_D2'), ('R18', 'SD_D3'), ('R19', 'SD_CMD'), ('R20', 'SD_D0'), ('R21', 'SD_D1'))): R(r, '10k', 332.74 + 11.43 * i, 152.4, '+3V3', n)
-R('R22', '33', 340.36, 180.34, 'SD_CLK_R', 'SD_CLK', 90); C('C20', '10u', 372.11, 177.8, '+3V3', big=True); C('C21', '100n', 388.62, 177.8, '+3V3')
+for i, (r, n) in enumerate((('R17', 'SD_D2'), ('R18', 'SD_D3'), ('R19', 'SD_CMD'), ('R20', 'SD_D0'), ('R21', 'SD_D1'))): R(r, '10k', 330.2 + 12.7 * i, 152.4, '+3V3SD', n)
+R('R23', '100k', 398.78, 152.4, '+3V3SD', 'SD_DET')
+R('R22', '33', 340.36, 180.34, 'SD_CLK_R', 'SD_CLK', 90); C('C20', '10u', 372.11, 177.8, '+3V3SD', big=True); C('C21', '100n', 388.62, 177.8, '+3V3SD')
 # ---------------- 7 buttons ----------------
-block('Control ring', 12, 200, 190, 284, 'Inputs use the ESP32 internal pull-ups; PLAY has R7 because IO0 is a boot strap.')
+block('Control ring', 12, 200, 96, 284, 'Internal pull-ups, except PLAY (R7): IO0 is a boot strap.')
 for i, (r, v, n) in enumerate((('SW1', 'PLAY / PAUSE', 'BTN_PLAY'), ('SW2', 'VOL +', 'BTN_VOLUP'), ('SW3', 'VOL -', 'BTN_VOLDN'), ('SW4', 'PREV', 'BTN_PREV'), ('SW5', 'NEXT', 'BTN_NEXT'))):
-    x, y = 43.18 + 58.42 * (i % 3), 223.52 + 27.94 * (i // 3)
+    x, y = 35.56 + 40.64 * (i % 2), 220.98 + 20.32 * (i // 2)
     part('Switch', 'SW_Push', r, v, x, y, {'1': n, '2': 'GND'}, fp='Button_Switch_SMD:SW_SPST_B3U-1000P', extra={'MPN': 'B3U-1000P'}, rp=(x, y - 5, ''), vp=(x, y + 3, ''))
 # ---------------- 8 OLED + test points ----------------
-block('Display and test points', 194, 200, 268, 284, '0.91 in I2C OLED module, wired to four pads.')
-P = sym('Connector_Generic', 'Conn_01x04', 'J5', 'OLED 128x32 I2C', 233.68, 223.52, 0, 'Zexa:WirePads_1x04', rp=(236.5, 223, 'left'), vp=(236.5, 225.3, 'left'))
-wire(P['1'][:2], (213.36, 220.98)); wire((213.36, 220.98), (213.36, 222.25)); rail('GND', 213.36, 222.25)
-wire(P['2'][:2], (222.25, 223.52), (222.25, 218.44)); rail('+3V3', 222.25, 218.44)
+block('Display and test points', 100, 200, 156, 284, '0.91 in I2C OLED module on four pads.')
+P = sym('Connector_Generic', 'Conn_01x04', 'J5', 'OLED 128x32 I2C', 144.78, 223.52, 0, 'Zexa:WirePads_1x04', rp=(147.3, 223, 'left'), vp=(132, 234, 'left'))
+wire(P['1'][:2], (124.46, 220.98)); wire((124.46, 220.98), (124.46, 222.25)); rail('GND', 124.46, 222.25)
+wire(P['2'][:2], (133.35, 223.52), (133.35, 218.44)); rail('+3V3', 133.35, 218.44)
 hook(P['3'], 'I2C_SCL'); hook(P['4'], 'I2C_SDA')
 for i, (r, n) in enumerate((('TP1', 'UART_TX'), ('TP2', 'UART_RX'), ('TP3', 'ESP_EN'), ('TP4', 'GND'))):
-    part('Connector', 'TestPoint', r, n, 207.01 + 15.24 * i, 251.46, {'1': n}, fp='TestPoint:TestPoint_Pad_D1.0mm', rp=(207.01 + 15.24 * i, 245.2, ''), vp=(207.01 + 15.24 * i, 243, ''))
+    part('Connector', 'TestPoint', r, n, 109.22 + 12.7 * i, 251.46, {'1': n}, fp='TestPoint:TestPoint_Pad_D1.0mm', rp=(109.22 + 12.7 * i, 245.2, ''), vp=(109.22 + 12.7 * i, 243, ''))
+# ---------------- 9 USB card reader ----------------
+block('USB card reader', 160, 200, 298, 284, 'The ESP32 holds U8 in reset except when USB is plugged in, then lets go of the card lines first.')
+ux, uy = 215.9, 236.22
+part('Zexa', 'USB2244', 'U8', 'USB2244-AEZG-06', ux, uy, {'2': 'USB_DP', '3': 'USB_DM', '18': 'RD_nRST', '33': 'RD_XI', '32': 'RD_XO', '35': 'RD_RBIAS', '28': '-', '13': 'RD_V18', '34': 'RD_V18PLL', '1': None, '27': None, '31': None,
+     '9': 'SD_CLK', '11': 'SD_CMD', '5': 'SD_D0', '4': 'SD_D1', '25': 'SD_D2', '23': 'SD_D3', '20': None, '10': None, '8': None, '7': None, '26': 'SD_DET', '30': 'GND', '21': None, '37': 'GND', '6': '-', '14': '-', '22': '-', '36': '-'},
+     fp='Package_DFN_QFN:QFN-36-1EP_6x6mm_P0.5mm_EP4.1x4.1mm_ThermalVias', extra={'MPN': 'USB2244-AEZG-06'}, rp=(ux + 8, uy - 29, 'left'), vp=(ux + 8, uy - 26.8, 'left'))
+tp = tr(-17.78, 22.86 - 2.54 * 10, 0); wire((ux + tp[0], uy + tp[1]), (ux - 30.48, uy + tp[1])); rail('GND', ux - 30.48, uy + tp[1])
+ty = uy - 30.48; xs = [ux - 5.08 + g * i for i in range(4)]
+for a, b in zip(xs, xs[1:]): wire((a, ty), (b, ty))
+for a in xs[1:-1]: junction(a, ty)
+wire((xs[0], ty), (xs[0] - 7.62, ty)); rail('+3V3SD', xs[0] - 7.62, ty)
+C('C25', '1u', 172.72, 223.52, 'RD_V18'); C('C26', '1u', 172.72, 256.54, 'RD_V18PLL')
+for i, (r, v) in enumerate((('C27', '100n'), ('C28', '100n'), ('C29', '100n'), ('C30', '100n'))): C(r, v, 254 + 11.43 * i, 215.9, '+3V3SD')
+R('R24', '12.0k 1%', 283.21, 248.92, 'RD_RBIAS', 'GND')
+y1 = part('Device', 'Crystal_GND24', 'Y1', '24 MHz', 264.16, 246.38, {'1': 'RD_XI', '3': 'RD_XO', '2': 'GND'}, fp='Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', rp=(256, 241, 'left'), vp=(266, 241, 'left'))
+R('R25', '1M', 264.16, 233.68, 'RD_XI', 'RD_XO', 90)
+C('C31', '18p', 254, 266.7, 'RD_XI'); C('C32', '18p', 274.32, 266.7, 'RD_XO')
+# ---------------- 10 switched card supply ----------------
+block('Card and reader supply', 302, 200, 408, 250, 'Off in sleep (R26), so the card and reader draw nothing.')
+P = sym('Regulator_Linear', 'AP2112K-3.3', 'U7', 'AP2112K-3.3', 332.74, 222.25, 0, 'Package_TO_SOT_SMD:SOT-23-5', {'MPN': 'AP2112K-3.3TRG1'}, rp=(334.7, 229.6, 'left'), vp=(334.7, 231.8, 'left'))
+hook(P['1'], 'VSYS'); hook(P['3'], 'SD_PWR'); hook(P['2'], 'GND'); hook(P['5'], '+3V3SD'); nc(P['4'])
+C('C33', '1u', 309.88, 232.41, 'VSYS'); C('C34', '4.7u', 355.6, 226.06, '+3V3SD', big=True); C('C35', '4.7u', 370.84, 226.06, '+3V3SD', big=True)
+R('R26', '100k', 386.08, 226.06, 'SD_PWR', 'GND'); R('R27', '100k', 398.78, 226.06, 'RD_nRST', 'GND')

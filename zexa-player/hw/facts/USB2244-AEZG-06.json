@@ -1,0 +1,929 @@
+{
+ "mpn": "USB2244-AEZG-06",
+ "manufacturer": "Microchip",
+ "source": {
+  "file": "hw/datasheets/usb224x_DS00001979A.pdf",
+  "sha256": "7befc27bdfc306494653277a2333ba4e475b475b1f3072acdb9847ba9c88d4e8",
+  "revision": "DS00001979A (07-13-15)"
+ },
+ "facts": [
+  {
+   "id": "orderable_c",
+   "kind": "note",
+   "parameter": "USB2244-AEZG-06: 36-pin QFN, commercial 0 to 70 C, tray",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 41,
+   "quote": "USB2244-AEZG-06 36-pin QFN RoHS Compli-"
+  },
+  {
+   "id": "orderable_i",
+   "kind": "note",
+   "parameter": "USB2244I-AEZG-06-TR: industrial -40 to 85 C, tape and reel (reel 3,000)",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 41,
+   "quote": [
+    "USB2244I-AEZG-06-TR",
+    "Industrial Temp, Tape & Reel"
+   ]
+  },
+  {
+   "id": "temp_c",
+   "kind": "recommended",
+   "parameter": "Commercial operating temperature",
+   "conditions": "",
+   "min": 0,
+   "typ": null,
+   "max": 70,
+   "unit": "C",
+   "page": 32,
+   "quote": "Commercial Part TA 0 70"
+  },
+  {
+   "id": "temp_i",
+   "kind": "recommended",
+   "parameter": "Industrial operating temperature",
+   "conditions": "",
+   "min": -40,
+   "typ": null,
+   "max": 85,
+   "unit": "C",
+   "page": 32,
+   "quote": "TA -40 85"
+  },
+  {
+   "id": "pkg_A",
+   "kind": "note",
+   "parameter": "Overall height",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B",
+   "min": 0.8,
+   "typ": 0.85,
+   "max": 0.9,
+   "unit": "mm",
+   "page": 37,
+   "quote": "Common dimensions table row A (image)",
+   "visual": true
+  },
+  {
+   "id": "pkg_DE",
+   "kind": "note",
+   "parameter": "Body D and E",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B",
+   "min": 5.9,
+   "typ": 6.0,
+   "max": 6.1,
+   "unit": "mm",
+   "page": 37,
+   "quote": "Common dimensions table row DE (image)",
+   "visual": true
+  },
+  {
+   "id": "pkg_D2E2",
+   "kind": "note",
+   "parameter": "Exposed pad D2 and E2",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B",
+   "min": 4.0,
+   "typ": 4.1,
+   "max": 4.2,
+   "unit": "mm",
+   "page": 37,
+   "quote": "Common dimensions table row D2E2 (image)",
+   "visual": true
+  },
+  {
+   "id": "pkg_L",
+   "kind": "note",
+   "parameter": "Terminal length",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B",
+   "min": 0.5,
+   "typ": 0.6,
+   "max": 0.75,
+   "unit": "mm",
+   "page": 37,
+   "quote": "Common dimensions table row L (image)",
+   "visual": true
+  },
+  {
+   "id": "pkg_b",
+   "kind": "note",
+   "parameter": "Terminal width",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B",
+   "min": 0.18,
+   "typ": 0.25,
+   "max": 0.3,
+   "unit": "mm",
+   "page": 37,
+   "quote": "Common dimensions table row b (image)",
+   "visual": true
+  },
+  {
+   "id": "pkg_e",
+   "kind": "note",
+   "parameter": "Terminal pitch 0.50 BSC",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B",
+   "min": null,
+   "typ": 0.5,
+   "max": null,
+   "unit": "mm",
+   "page": 37,
+   "quote": "Common dimensions row e (image)",
+   "visual": true
+  },
+  {
+   "id": "land_GD",
+   "kind": "note",
+   "parameter": "Land pattern GD/GE",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B; columns MIN/NOM/MAX",
+   "min": 4.7,
+   "typ": null,
+   "max": 4.75,
+   "unit": "mm",
+   "page": 38,
+   "quote": "Land pattern dimensions table (image)",
+   "visual": true
+  },
+  {
+   "id": "land_D2p",
+   "kind": "note",
+   "parameter": "Land pattern D2'/E2' centre pad",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B; columns MIN/NOM/MAX",
+   "min": null,
+   "typ": 4.1,
+   "max": 4.1,
+   "unit": "mm",
+   "page": 38,
+   "quote": "Land pattern dimensions table (image)",
+   "visual": true
+  },
+  {
+   "id": "land_X",
+   "kind": "note",
+   "parameter": "Land pad X",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B; columns MIN/NOM/MAX",
+   "min": null,
+   "typ": 0.28,
+   "max": 0.28,
+   "unit": "mm",
+   "page": 38,
+   "quote": "Land pattern dimensions table (image)",
+   "visual": true
+  },
+  {
+   "id": "land_Y",
+   "kind": "note",
+   "parameter": "Land pad Y",
+   "conditions": "36-QFN 6x6 mm, 0.5 pitch, drawing 36QFN-4106-6x6B rev B; columns MIN/NOM/MAX",
+   "min": null,
+   "typ": 0.9,
+   "max": 0.9,
+   "unit": "mm",
+   "page": 38,
+   "quote": "Land pattern dimensions table (image)",
+   "visual": true
+  },
+  {
+   "id": "vdd_abs",
+   "kind": "abs_max",
+   "parameter": "3.3 V supply VDD33",
+   "conditions": "",
+   "min": -0.5,
+   "typ": null,
+   "max": 4.0,
+   "unit": "V",
+   "page": 31,
+   "quote": [
+    "voltage",
+    "-0.5 4.0"
+   ]
+  },
+  {
+   "id": "sig_abs",
+   "kind": "abs_max",
+   "parameter": "Voltage on any signal pin: -0.5 V to VDD33 + 0.3 V",
+   "conditions": "Relative to VDD33; with VDD33 = 0 this is 0.3 V (inference; no separate unpowered spec)",
+   "min": -0.5,
+   "typ": null,
+   "max": null,
+   "unit": "V",
+   "page": 31,
+   "quote": "-0.5 VDD33 + 0.3",
+   "visual": true
+  },
+  {
+   "id": "usb_abs",
+   "kind": "abs_max",
+   "parameter": "USB+/USB-: -0.5 V to (VDD33 + 2) <= 6 V",
+   "conditions": "",
+   "min": -0.5,
+   "typ": null,
+   "max": 6,
+   "unit": "V",
+   "page": 31,
+   "quote": "(3.3 V supply voltage + 2)",
+   "visual": true
+  },
+  {
+   "id": "vdd_rec",
+   "kind": "recommended",
+   "parameter": "3.3 V supply VDD33 (1% regulator needed if the internal FET output must meet 5%)",
+   "conditions": "",
+   "min": 3.0,
+   "typ": null,
+   "max": 3.6,
+   "unit": "V",
+   "page": 32,
+   "quote": "3.3 V supply voltage VDD33 3.0 3.6 V"
+  },
+  {
+   "id": "trt",
+   "kind": "recommended",
+   "parameter": "3.3 V supply rise time",
+   "conditions": "",
+   "min": 0,
+   "typ": null,
+   "max": 400,
+   "unit": "us",
+   "page": 32,
+   "quote": "3.3 V supply rise time tRT 0 400"
+  },
+  {
+   "id": "sig_rec",
+   "kind": "recommended",
+   "parameter": "Voltage on any signal pin: -0.3 V to VDD33",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": null,
+   "unit": "V",
+   "page": 32,
+   "quote": "Voltage on any signal",
+   "visual": true
+  },
+  {
+   "id": "usb_rec",
+   "kind": "recommended",
+   "parameter": "USB+/USB- voltage; below 3.0 V supply MAX becomes VDD33 + 0.5 <= 5.5",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": 5.5,
+   "unit": "V",
+   "page": 32,
+   "quote": "(3.3 V supply voltage) + 0.5 ≤ 5.5",
+   "visual": true
+  },
+  {
+   "id": "icc_unconf",
+   "kind": "characteristic",
+   "parameter": "Supply current unconfigured",
+   "conditions": "",
+   "min": null,
+   "typ": 80,
+   "max": 90,
+   "unit": "mA",
+   "page": 33,
+   "quote": "80 90",
+   "visual": true
+  },
+  {
+   "id": "icc_fs",
+   "kind": "characteristic",
+   "parameter": "Supply current active, full speed",
+   "conditions": "",
+   "min": null,
+   "typ": 110,
+   "max": 140,
+   "unit": "mA",
+   "page": 33,
+   "quote": "110 140",
+   "visual": true
+  },
+  {
+   "id": "icc_hs",
+   "kind": "characteristic",
+   "parameter": "Supply current active, high speed",
+   "conditions": "",
+   "min": null,
+   "typ": 135,
+   "max": 165,
+   "unit": "mA",
+   "page": 33,
+   "quote": "135 165",
+   "visual": true
+  },
+  {
+   "id": "isus",
+   "kind": "characteristic",
+   "parameter": "Supply current suspend (commercial)",
+   "conditions": "",
+   "min": null,
+   "typ": 350,
+   "max": 700,
+   "unit": "uA",
+   "page": 33,
+   "quote": "Supply Current Suspend ICSBY 350 700"
+  },
+  {
+   "id": "isus_i",
+   "kind": "characteristic",
+   "parameter": "Supply current suspend (industrial)",
+   "conditions": "",
+   "min": null,
+   "typ": 350,
+   "max": 900,
+   "unit": "uA",
+   "page": 33,
+   "quote": "Industrial Temperature Suspend ICSBYI 350 900"
+  },
+  {
+   "id": "ireset",
+   "kind": "characteristic",
+   "parameter": "Upstream current while reset is asserted (device and external circuitry)",
+   "conditions": "device and associated external circuitry",
+   "min": null,
+   "typ": null,
+   "max": 500,
+   "unit": "uA",
+   "page": 26,
+   "quote": "consumes less than 500 μA"
+  },
+  {
+   "id": "rst_sd",
+   "kind": "note",
+   "parameter": "While in reset: SD_D0-D7, SD_CLK, SD_CMD are Z (output driver and input buffer disabled), no pull; SD_nCD input with pull-up; SD_WP driven low; CRD_PWR Z",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 30,
+   "quote": [
+    "9 SD_CLK none z --",
+    "11 SD_CMD none z --",
+    "30 SD_WP SD_WP 0 --",
+    "26 SD_nCD none IP pu",
+    "21 CRD_PWR none z --"
+   ]
+  },
+  {
+   "id": "rst_pulse",
+   "kind": "timing",
+   "parameter": "RESET_N assertion, after all supplies are in range",
+   "conditions": "",
+   "min": 1,
+   "typ": null,
+   "max": null,
+   "unit": "us",
+   "page": 26,
+   "quote": "assertion of RESET_N for a minimum of 1 μs"
+  },
+  {
+   "id": "xtal",
+   "kind": "recommended",
+   "parameter": "Crystal: 24 MHz +/-350 ppm, parallel resonant, fundamental mode",
+   "conditions": "",
+   "min": null,
+   "typ": 24,
+   "max": null,
+   "unit": "MHz",
+   "page": 35,
+   "quote": "Parallel Resonant, Fundamental Mode, 24 MHz ± 350 ppm."
+  },
+  {
+   "id": "xtal_r",
+   "kind": "note",
+   "parameter": "1 Mohm across XTAL1-XTAL2 in typical crystal circuit",
+   "conditions": "Figure 10-1",
+   "min": null,
+   "typ": 1,
+   "max": null,
+   "unit": "Mohm",
+   "page": 35,
+   "quote": "1 M",
+   "visual": true
+  },
+  {
+   "id": "xtal_c",
+   "kind": "note",
+   "parameter": "Load caps C1, C2 typically about 18 pF; C1 = 2 x (CL - C0) - CS1",
+   "conditions": "",
+   "min": null,
+   "typ": 18,
+   "max": null,
+   "unit": "pF",
+   "page": 35,
+   "quote": "typically approximately 18 pF"
+  },
+  {
+   "id": "rbias",
+   "kind": "recommended",
+   "parameter": "RBIAS resistor to VSS, +/-1.0%",
+   "conditions": "",
+   "min": null,
+   "typ": 12.0,
+   "max": null,
+   "unit": "kohm",
+   "page": 15,
+   "quote": [
+    "A 12.0 k",
+    "± 1.0% resistor"
+   ]
+  },
+  {
+   "id": "vdd18_cap",
+   "kind": "recommended",
+   "parameter": "VDD18 (pin 13) capacitor to VSS: 1.0 uF +/-20%, ESR < 0.1 ohm",
+   "conditions": "",
+   "min": null,
+   "typ": 1.0,
+   "max": null,
+   "unit": "uF",
+   "page": 16,
+   "quote": "+1.8 V core power. This pin must have a 1.0 μF ± 20%"
+  },
+  {
+   "id": "vdd18pll_cap",
+   "kind": "recommended",
+   "parameter": "VDD18PLL (pin 34) capacitor to VSS: 1.0 uF +/-20%, ESR < 0.1 ohm",
+   "conditions": "",
+   "min": null,
+   "typ": 1.0,
+   "max": null,
+   "unit": "uF",
+   "page": 16,
+   "quote": "must have a 1.0 μF ± 20% (ESR < 0.1"
+  },
+  {
+   "id": "epad",
+   "kind": "note",
+   "parameter": "ePad is the only VSS; tie to ground with a 3x3 via array",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 16,
+   "quote": "the package slug is the only VSS"
+  },
+  {
+   "id": "no_eeprom",
+   "kind": "note",
+   "parameter": "Without external EEPROM the internal default values are used (internal 64 KB ROM)",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 18,
+   "quote": "If an external configuration device does not exist the internal default values will be used."
+  },
+  {
+   "id": "crd_mode",
+   "kind": "characteristic",
+   "parameter": "CRD_PWR internal FET output current, high mode",
+   "conditions": "VdropFET = 0.46 V",
+   "min": 200,
+   "typ": null,
+   "max": null,
+   "unit": "mA",
+   "page": 33,
+   "quote": "High Output Current Mode IOUT 200"
+  },
+  {
+   "id": "crd_low",
+   "kind": "characteristic",
+   "parameter": "CRD_PWR output current, low mode",
+   "conditions": "VdropFET = 0.23 V; row Low Output Current Mode",
+   "min": 100,
+   "typ": null,
+   "max": null,
+   "unit": "mA",
+   "page": 33,
+   "quote": "100",
+   "visual": true
+  },
+  {
+   "id": "crd_ron",
+   "kind": "characteristic",
+   "parameter": "CRD_PWR FET on resistance",
+   "conditions": "IFET = 70 mA",
+   "min": null,
+   "typ": null,
+   "max": 2.1,
+   "unit": "ohm",
+   "page": 33,
+   "quote": "2.1",
+   "visual": true
+  },
+  {
+   "id": "crd_rise",
+   "kind": "characteristic",
+   "parameter": "CRD_PWR output rise time",
+   "conditions": "CLOAD = 10 uF",
+   "min": null,
+   "typ": null,
+   "max": 800,
+   "unit": "us",
+   "page": 33,
+   "quote": "Output Voltage Rise Time tDSON 800"
+  },
+  {
+   "id": "crd_abs",
+   "kind": "abs_max",
+   "parameter": "CRD_PWR voltage -0.5 V to VDD33 + 0.3 V; with FET enabled may be shorted to ground or up to 3.63 V if VDD33, VDDA33 < 3.63 V and TA < 70 C",
+   "conditions": "",
+   "min": -0.5,
+   "typ": null,
+   "max": null,
+   "unit": "V",
+   "page": 31,
+   "quote": [
+    "shorted to ground",
+    "3.63 V"
+   ],
+   "visual": true
+  },
+  {
+   "id": "crd_default",
+   "kind": "note",
+   "parameter": "Internal FET power limit default 200 mA",
+   "conditions": "",
+   "min": null,
+   "typ": 200,
+   "max": null,
+   "unit": "mA",
+   "page": 23,
+   "quote": "100 mA or 200 mA (Default) for the internal FET."
+  },
+  {
+   "id": "conflict_sd_pwr",
+   "kind": "note",
+   "parameter": "CONFLICT: SD_PWR_HB (A7h) default is 80h (p.19), but the A6h-A7h bit table marks bits 7:4 \"0000b Disabled\" and lists 1000b/1010b in bits 3:0; 80h does not decode to the stated 200 mA default (p.23)",
+   "conditions": "see also PDF p.23-24",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 19,
+   "quote": "A7h SD_PWR_HB Secure Digital Device 80h"
+  },
+  {
+   "id": "sd_wp_default",
+   "kind": "note",
+   "parameter": "SD_WP default sense: write protected when high, writable when low",
+   "conditions": "Bit 6 of ATT_LB, default 1; signal is called SW_nWP here",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 23,
+   "quote": "write protected when SW_nWP is high, and"
+  }
+ ],
+ "pins": [
+  {
+   "number": "8",
+   "name": "SD_D6",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "8 SD_D6"
+  },
+  {
+   "number": "7",
+   "name": "SD_D7",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "7 SD_D7"
+  },
+  {
+   "number": "5",
+   "name": "SD_D0",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "5 SD_D0"
+  },
+  {
+   "number": "4",
+   "name": "SD_D1",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "4 SD_D1"
+  },
+  {
+   "number": "25",
+   "name": "SD_D2",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "25 SD_D2"
+  },
+  {
+   "number": "23",
+   "name": "SD_D3",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "23 SD_D3"
+  },
+  {
+   "number": "20",
+   "name": "SD_D4",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "20 SD_D4"
+  },
+  {
+   "number": "9",
+   "name": "SD_CLK",
+   "type": "O12",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "9 SD_CLK"
+  },
+  {
+   "number": "10",
+   "name": "SD_D5",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "10 SD_D5"
+  },
+  {
+   "number": "11",
+   "name": "SD_CMD",
+   "type": "I/O12PU",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "11 SD_CMD"
+  },
+  {
+   "number": "30",
+   "name": "SD_WP",
+   "type": "input, SD write protect (buffer type not stated)",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "30 SD_WP"
+  },
+  {
+   "number": "26",
+   "name": "SD_nCD",
+   "type": "input, SD card detect (buffer type not stated; pull-up in reset)",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "26 SD_nCD"
+  },
+  {
+   "number": "27",
+   "name": "RXD / SDA",
+   "type": "I / I/O12 (UART RXD or EEPROM data)",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "27 RXD / SDA"
+  },
+  {
+   "number": "31",
+   "name": "TXD / SCK",
+   "type": "O12",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "31 TXD / SCK"
+  },
+  {
+   "number": "21",
+   "name": "CRD_PWR",
+   "type": "I/O200 card power",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "21 CRD_PWR"
+  },
+  {
+   "number": "28",
+   "name": "TEST",
+   "type": "I, tie to ground",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "28 TEST"
+  },
+  {
+   "number": "18",
+   "name": "RESET_N",
+   "type": "IS, active low",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "18 RESET_N"
+  },
+  {
+   "number": "1",
+   "name": "LED",
+   "type": "I/O12",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "1 LED"
+  },
+  {
+   "number": "35",
+   "name": "RBIAS",
+   "type": "I-R",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "35 RBIAS"
+  },
+  {
+   "number": "33",
+   "name": "XTAL1 (CLKIN)",
+   "type": "ICLKx",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "33 XTAL1 (CLKIN)"
+  },
+  {
+   "number": "32",
+   "name": "XTAL2",
+   "type": "OCLKx",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "32 XTAL2"
+  },
+  {
+   "number": "2",
+   "name": "USB+",
+   "type": "I/O-U",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "2 USB+"
+  },
+  {
+   "number": "3",
+   "name": "USB-",
+   "type": "I/O-U",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "3 USB-"
+  },
+  {
+   "number": "12",
+   "name": "NC",
+   "type": "no connect",
+   "package": "36-QFN",
+   "page": 30,
+   "quote": "12 NC"
+  },
+  {
+   "number": "15",
+   "name": "NC",
+   "type": "no connect",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": [
+    "NC",
+    "15"
+   ],
+   "visual": true
+  },
+  {
+   "number": "16",
+   "name": "NC",
+   "type": "no connect",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": [
+    "NC",
+    "16"
+   ],
+   "visual": true
+  },
+  {
+   "number": "17",
+   "name": "NC",
+   "type": "no connect",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": [
+    "NC",
+    "17"
+   ],
+   "visual": true
+  },
+  {
+   "number": "19",
+   "name": "NC",
+   "type": "NC in figure 4-3 (reset table shows internal input with pull-up)",
+   "package": "36-QFN",
+   "page": 9,
+   "quote": [
+    "NC",
+    "19"
+   ],
+   "visual": true
+  },
+  {
+   "number": "24",
+   "name": "NC",
+   "type": "NC in figure 4-3 (reset table shows internal input with pull-up)",
+   "package": "36-QFN",
+   "page": 9,
+   "quote": [
+    "NC",
+    "24"
+   ],
+   "visual": true
+  },
+  {
+   "number": "29",
+   "name": "NC",
+   "type": "NC in figure 4-3 (reset table shows internal drive low)",
+   "package": "36-QFN",
+   "page": 9,
+   "quote": [
+    "NC",
+    "29"
+   ],
+   "visual": true
+  },
+  {
+   "number": "6",
+   "name": "VDD33",
+   "type": "power",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": [
+    "VDD33",
+    "6"
+   ]
+  },
+  {
+   "number": "14",
+   "name": "VDD33",
+   "type": "power",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": [
+    "VDD33",
+    "14"
+   ]
+  },
+  {
+   "number": "22",
+   "name": "VDD33",
+   "type": "power",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": [
+    "VDD33",
+    "22"
+   ]
+  },
+  {
+   "number": "13",
+   "name": "VDD18",
+   "type": "power",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": "VDD18 13"
+  },
+  {
+   "number": "34",
+   "name": "VDD18PLL",
+   "type": "power",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": "VDD18PLL 34"
+  },
+  {
+   "number": "36",
+   "name": "VDDA33",
+   "type": "power",
+   "package": "36-QFN",
+   "page": 15,
+   "quote": "VDDA33 36"
+  },
+  {
+   "number": "ePad",
+   "name": "VSS",
+   "type": "ground",
+   "package": "36-QFN",
+   "page": 16,
+   "quote": "VSS ePad"
+  }
+ ],
+ "registers": [],
+ "not_found": [
+  "Lifecycle / active status of any orderable number",
+  "VBUS detect pin (none in pin list)",
+  "VDD33/VDDA33 decoupling capacitor values",
+  "Explicit limit or leakage statement for I/O pins on an unpowered chip",
+  "Errata / anomaly sheet (not obtained)"
+ ]
+}

@@ -30,10 +30,10 @@ for n in (2, 4):
     f = new(f'WirePads_1x0{n}', f'{n} solder pads for wires, 1.0 x 1.8 mm, 1.6 mm pitch')
     for i in range(n): pad(f, str(i + 1), 0, 1.6 * (i - (n - 1) / 2), 1.8, 1.0)
     h = .8 * n; rect(f, -1.1, -h - .1, 1.1, h + .1, p.F_CrtYd, .05); rect(f, -.9, -h + .3, .9, h - .3, p.F_Fab); done(f, -h - .8, h + .8)
-# Same land pattern as the library ESP32-S2/S3-MINI-1; antenna keep-out and its courtyard removed because the radio is unused.
-f = p.FootprintLoad(sys.argv[1] + '/RF_Module.pretty', 'ESP32-S2-MINI-1'); f.SetFPID(p.LIB_ID('Zexa', 'ESP32-S3-MINI-1_RadioOff'))
-f.SetLibDescription('ESP32-S3-MINI-1 land pattern WITHOUT the antenna keep-out. Only for boards that never use the radio')
-for z in list(f.Zones()): f.Remove(z)
-for g in list(f.GraphicalItems()):
-    if g.GetLayer() == p.F_CrtYd or g.GetLayer() in (p.Cmts_User, p.Dwgs_User): f.Remove(g)
-rect(f, -7.95, -10.0, 7.95, 10.5, p.F_CrtYd, .05); IO.FootprintSave(H, f)
+# ESP32-MINI-1 datasheet v1.8, figure 14. Origin: centre of the 13.6 mm pad area, antenna at -y.
+f = new('ESP32-MINI-1', 'Espressif ESP32-MINI-1, 13.2 x 19.0 mm. Datasheet v1.8 figure 14. Keep all copper and metal away from the antenna area (y < -6.8)')
+for i in range(13): pad(f, str(1 + i), -5.9, -4.8 + .8 * i, .8, .4); pad(f, str(28 + i), 5.9, 4.8 - .8 * i, .8, .4)
+for i in range(14): pad(f, str(14 + i), -5.2 + .8 * i, 6.05, .4, .8); pad(f, str(41 + i), 5.2 - .8 * i, -6.05, .4, .8)
+for x in (-1.5, 0, 1.5):
+    for y in (-1.5, 0, 1.5): pad(f, '55', x, y, 1, 1)
+rect(f, -6.6, -12.2, 6.6, 6.8, p.F_Fab); rect(f, -6.6, -12.2, 6.6, -6.8, p.F_Fab); rect(f, -6.75, -12.35, 6.75, 6.95, p.F_CrtYd, .05); rect(f, -6.6, -6.8, 6.6, 6.8, p.F_SilkS, .12); done(f, 0, 3)

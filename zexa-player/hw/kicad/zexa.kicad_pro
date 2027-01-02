@@ -108,6 +108,10 @@
     "pattern": "+1V8"
    },
    {
+    "netclass": "Power",
+    "pattern": "+3V3SD"
+   },
+   {
     "netclass": "USB",
     "pattern": "/USB_*_*"
    },

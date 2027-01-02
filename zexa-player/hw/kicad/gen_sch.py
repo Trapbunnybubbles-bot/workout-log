@@ -38,7 +38,7 @@ def rename(s, old, new):
 
 # ---- project library: three power rails and the DAC ----
 own = {}
-for n in ('VSYS', 'VBAT', '+3V3A'):
+for n in ('VSYS', 'VBAT', '+3V3A', '+3V3SD'):
     s = raw('power', '+3V3')
     rename(s, '+3V3', n)
     for e in s:
@@ -62,6 +62,36 @@ def dac():
       (symbol "TLV320DAC3100IRHB_0_1" (rectangle (start -15.24 22.86) (end 15.24 -30.48) (stroke (width 0.254) (type default)) (fill (type background))))
       (symbol "TLV320DAC3100IRHB_1_1" {' '.join(o)}))''')
 own['TLV320DAC3100IRHB'] = dac()
+def chip(name, fp, ds, desc, W, L, R, T, B):
+    """Rectangular symbol. L/R: (pin name, number, type) top to bottom, None = gap. T/B: power pins, left to right."""
+    h = max(len(L), len(R)) * 2.54; top = math.ceil(h / 2 / 2.54) * 2.54
+    pin = lambda n, k, t, x, y, a: f'(pin {t} line (at {x:g} {y:g} {a}) (length 5.08) (name "{n}" (effects (font (size 1.27 1.27)))) (number "{k}" (effects (font (size 1.27 1.27)))))'
+    o = [pin(*q, x, top - 2.54 * (i + 1), a) for lst, x, a in ((L, -W - 5.08, 0), (R, W + 5.08, 180)) for i, q in enumerate(lst) if q]
+    yb = top - 2.54 * (max(len(L), len(R)) + 1) - 5.08
+    for lst, y, a in ((T, top + 2.54 + 5.08, 270), (B, yb - 5.08, 90)):
+        x0 = -round((len(lst) - 1) / 2) * 2.54; o += [pin(*q, x0 + 2.54 * i, y, a) for i, q in enumerate(lst)]
+    pr = lambda k, v, hid=1: f'(property "{k}" "{v}" (at 0 0 0) {"(hide yes)" if hid else ""} (effects (font (size 1.27 1.27))))'
+    return parse(f'''(symbol "{name}" (exclude_from_sim no) (in_bom yes) (on_board yes) {pr("Reference","U",0)} {pr("Value",name,0)} {pr("Footprint",fp)} {pr("Datasheet",ds)} {pr("Description",desc)}
+      (symbol "{name}_0_1" (rectangle (start {-W:g} {top + 2.54:g}) (end {W:g} {yb:g}) (stroke (width 0.254) (type default)) (fill (type background))))
+      (symbol "{name}_1_1" {' '.join(o)}))''')
+bi, inp, pas, pwr = 'bidirectional', 'input', 'passive', 'power_in'
+own['ESP32-MINI-1'] = chip('ESP32-MINI-1', 'Zexa:ESP32-MINI-1', 'https://www.espressif.com/sites/default/files/documentation/esp32-mini-1_datasheet_en.pdf', 'Wi-Fi, Bluetooth Classic and LE module, 4 MB flash', 12.7,
+    [('EN', 8, inp), None, ('IO0', 21, bi), ('IO32', 11, bi), ('IO13', 18, bi), ('IO4', 22, bi), ('IO18', 30, bi), None, ('I34', 9, inp), ('I35', 10, inp), ('I39', 7, inp), None, ('IO21', 34, bi), ('IO22', 33, bi), None, ('I36', 4, inp), ('I37', 5, inp), ('I38', 6, inp)],
+    [('TXD0', 36, bi), ('RXD0', 35, bi), None, ('IO14', 16, bi), ('IO15', 19, bi), ('IO2', 20, bi), None, ('IO19', 32, bi), ('IO23', 31, bi), None, ('IO26', 14, bi), ('IO25', 13, bi), ('IO27', 15, bi), ('IO33', 12, bi), None, ('IO12', 17, bi), ('IO5', 29, bi), ('IO9', 25, bi), ('IO10', 26, bi)],
+    [('3V3', 3, pwr)], [('GND', 1, pwr)] + [('NC', k, 'no_connect') for k in (23, 24, 28, 37)])
+# the other ground pads share the GND pin position, like the KiCad library modules
+for u in own['ESP32-MINI-1']:
+    if u[0] == 'symbol' and u[1].endswith('_1_1"'):
+        g = [q for q in u if q[0] == 'pin' and ['number', '"1"'] == [e for e in q if e[0] == 'number'][0][:2]][0]
+        for k in [2, 27, *range(38, 56)]:
+            c = copy.deepcopy(g); c[1] = 'passive'; c.append(['hide', 'yes'])
+            for e in c:
+                if e[0] == 'number': e[1] = Q(k)
+            u.append(c)
+own['USB2244'] = chip('USB2244', 'Package_DFN_QFN:QFN-36-1EP_6x6mm_P0.5mm_EP4.1x4.1mm_ThermalVias', 'https://ww1.microchip.com/downloads/en/DeviceDoc/00001979A.pdf', 'USB 2.0 high-speed SD card reader', 12.7,
+    [('USB+', 2, bi), ('USB-', 3, bi), None, ('~{RESET}', 18, inp), None, ('XTAL1', 33, inp), ('XTAL2', 32, 'output'), None, ('RBIAS', 35, pas), ('TEST', 28, inp), None, ('VDD18', 13, 'power_out'), ('VDD18PLL', 34, 'power_out'), None, ('LED', 1, bi), ('RXD', 27, inp), ('TXD', 31, 'output')],
+    [('SD_CLK', 9, 'output'), ('SD_CMD', 11, bi), ('SD_D0', 5, bi), ('SD_D1', 4, bi), ('SD_D2', 25, bi), ('SD_D3', 23, bi), ('SD_D4', 20, bi), ('SD_D5', 10, bi), ('SD_D6', 8, bi), ('SD_D7', 7, bi), ('SD_nCD', 26, inp), ('SD_WP', 30, inp), ('CRD_PWR', 21, pas)],
+    [('VDD33', 6, pwr), ('VDD33', 14, pwr), ('VDD33', 22, pwr), ('VDDA33', 36, pwr)], [('VSS', 37, pwr)] + [('NC', k, 'no_connect') for k in (12, 15, 16, 17, 19, 24, 29)])
 
 # ---- drawing helpers ----
 used, body, seg, pts, refs, pw = {}, [], [], {}, {}, [0]
@@ -103,7 +133,7 @@ def wire(*p):
         if (a, b) != (c, d): body.append(f'(wire (pts (xy {a:g} {b:g}) (xy {c:g} {d:g})) (stroke (width 0) (type default)) (uuid {Q(uid(f"w{a}{b}{c}{d}"))}))')
 def junction(x, y): body.append(f'(junction (at {x:g} {y:g}) (diameter 0) (color 0 0 0 0) (uuid {Q(uid(f"j{x}{y}"))}))')
 def nc(p): body.append(f'(no_connect (at {p[0]:g} {p[1]:g}) (uuid {Q(uid(f"n{p[0]}{p[1]}"))}))')
-RAIL = {'GND': ('power', 'GND'), '+3V3': ('power', '+3V3'), '+1V8': ('power', '+1V8'), 'VBUS': ('power', 'VBUS'), 'VSYS': ('Zexa', 'VSYS'), 'VBAT': ('Zexa', 'VBAT'), '+3V3A': ('Zexa', '+3V3A')}
+RAIL = {'GND': ('power', 'GND'), '+3V3': ('power', '+3V3'), '+1V8': ('power', '+1V8'), 'VBUS': ('power', 'VBUS'), 'VSYS': ('Zexa', 'VSYS'), 'VBAT': ('Zexa', 'VBAT'), '+3V3A': ('Zexa', '+3V3A'), '+3V3SD': ('Zexa', '+3V3SD')}
 def rail(net, x, y):
     pw[0] += 1; lib, n = RAIL[net]
     sym(lib, n, f'#PWR{pw[0]:03d}', net, x, y, vp=(x, y + 4.4 if net == 'GND' else y - 4.2, ''), power=True)
@@ -135,7 +165,7 @@ exec(open(HERE + 'circuit.py').read())
 
 ls = '(lib_symbols ' + '\n'.join(ser(s, 2) for s in used.values()) + ')'
 open(HERE + 'zexa.kicad_sch', 'w').write(f'''(kicad_sch (version 20250114) (generator "gen_sch") (generator_version "9.0") (uuid "{ROOT}") (paper "A3")
-(title_block (title "Zexa USB-stick MP3 player") (date "2027-01-02") (rev "A") (comment 1 "Wired audio only: radio unused") (comment 2 "Concept, not yet reviewed for production"))
+(title_block (title "Zexa USB-stick MP3 player") (date "2027-01-02") (rev "B") (comment 1 "Headphone jack and Bluetooth audio") (comment 2 "Concept, not yet reviewed for production"))
 {ls}
 ''' + '\n'.join(body) + '\n(sheet_instances (path "/" (page "1"))) (embedded_fonts no))\n')
 open(HERE + 'zexa.kicad_sym', 'w').write('(kicad_symbol_lib (version 20241209) (generator "gen_sch") (generator_version "9.0")\n' + '\n'.join(ser(s, 1) for s in own.values()) + ')\n')

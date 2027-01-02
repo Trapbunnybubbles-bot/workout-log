@@ -1,4 +1,6 @@
-# Zexa board, rev A
+# Zexa board, rev B (Bluetooth), WORK IN PROGRESS
+
+**The board here is placed but not routed yet.** The notes below still describe rev A, which is complete and kept in `rev-a/`.
 
 Open `zexa.kicad_pro` in KiCad 10. 4 layers, 1.2 mm, 75.6 x 19.8 mm: signals / ground / 3.3 V / signals.
 Minimum track 0.15 mm, clearance 0.13 mm, via 0.45 / 0.2 mm.

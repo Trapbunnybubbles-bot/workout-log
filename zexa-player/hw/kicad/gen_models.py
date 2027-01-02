@@ -6,8 +6,8 @@ def save(n, *p):
     a = cq.Assembly(name=n)
     for i, (s, c) in enumerate(p): a.add(s, name=f'p{i}', color=C(*c))
     a.export(f'{H}/{n}.step')
-save('ESP32-S3-MINI-1', (box(-7.7, 7.7, -10.3, 10.2, 0, .8), (.03, .03, .035)), (box(-7.1, 7.1, -9.7, 4.9, .8, 2.4).edges('|Z').fillet(.5).faces('>Z').edges().fillet(.15), (.78, .78, .8)),
-     *[(box(x, x + .5, 6, 9.5, .8, .83), (.8, .6, .2)) for x in (-5, -3, -1, 1, 3, 5)])
+save('ESP32-MINI-1', (box(-6.6, 6.6, -6.8, 12.2, 0, .8), (.03, .03, .035)), (box(-5.98, 5.98, -6.2, 6.05, .8, 2.4).edges('|Z').fillet(.5).faces('>Z').edges().fillet(.15), (.78, .78, .8)),
+     *[(box(x, x + .5, 7.2, 11.5, .8, .83), (.8, .6, .2)) for x in (-5.5, -3.5, -1.5, .5, 2.5, 4.5)])
 yb = lambda d, y0, y1: cq.Workplane('XZ').center(0, 2.5).circle(d/2).extrude(-(y1-y0)).translate((0, y0, 0))
 save('SJ-3523-SMT', (box(-3, 3, -8.55, 6, 0, 5).edges('|Y').fillet(.3).union(yb(5, 5.9, 8.55)).cut(yb(3.6, -6, 9)), (.05, .05, .055)))
 sh = box(-6, 6, -15.05, 3.75, -1.43, 3.07).edges('|Y').fillet(.5).cut(box(-5.7, 5.7, -16, 2.75, -1.13, 2.77)).cut(box(-7, 7, -2.5, 5, -2, 0))

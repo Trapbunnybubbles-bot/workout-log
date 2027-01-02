@@ -5,7 +5,7 @@ b = p.LoadBoard(sys.argv[1]); mm = p.FromMM
 keep = [(t.GetClass(), p.VECTOR2I(t.GetStart()), p.VECTOR2I(t.GetEnd()), t.GetWidth() if t.GetClass() != 'PCB_VIA' else 0, t.GetLayer(), t.GetNetname()) for t in b.GetTracks()]   # planes plus the hand-placed +3V3A via
 assert p.ImportSpecctraSES(b, sys.argv[2])
 for t in list(b.GetTracks()):
-    if t.GetNetname() in ('', 'GND', '+3V3'): b.Delete(t)
+    if t.GetNetname() in ('', 'GND', '+3V3', '+3V3SD'): b.Delete(t)
 for c, s, e, w, l, n in keep:
     t = p.PCB_VIA(b) if c == 'PCB_VIA' else p.PCB_TRACK(b)
     if c == 'PCB_VIA': t.SetPosition(s); t.SetWidth(mm(.45)); t.SetDrill(mm(.2))
@@ -30,7 +30,7 @@ def close(net, A, B, w=.2, cl=.14, g=.05, vd=.45):
                 c = p.VECTOR2I(mm(x0 + i*g), mm(y0 + j*g)); e = .09 if hole else 0
                 if sh.Collide(c, mm(need + e)): bad[k].add((i, j))
                 if sh.Collide(c, mm(vneed + e)): vbad.add((i, j))
-    ban = [(z.Outline(), z.GetDoNotAllowTracks(), z.GetDoNotAllowVias(), z) for f in b.GetFootprints() for z in f.Zones()]
+    ban = [(z.Outline(), z.GetDoNotAllowTracks(), z.GetDoNotAllowVias(), z) for z in [z for f in b.GetFootprints() for z in f.Zones()] + [z for z in b.Zones() if z.GetIsRuleArea()]]
     for o, nt, nv, z in ban:
         for i in range(nx):
             for j in range(ny):
@@ -67,7 +67,7 @@ for a in sys.argv[4:]:   # e.g. +1V8:U6.3:C13.1
     net, A, B = a.split(':'); close(net, pad(*A.split('.')), pad(*B.split('.')), .25 if net in ('VSYS', 'VBAT', 'VBUS') else .15, .135)
 for l in (p.F_Cu, p.B_Cu):
     z = p.ZONE(b); z.SetLayer(l); z.SetNet(b.FindNet('GND')); o = z.Outline(); o.NewOutline()
-    for x, y in ((101.8, 90.1), (177.4, 90.1), (177.4, 109.9), (101.8, 109.9)): o.Append(p.VECTOR2I(mm(x), mm(y)))
+    for x, y in ((101.8, 90.1), (189.4, 90.1), (189.4, 109.9), (101.8, 109.9)): o.Append(p.VECTOR2I(mm(x), mm(y)))
     z.SetLocalClearance(mm(.15)); z.SetMinThickness(mm(.15)); z.SetThermalReliefGap(mm(.18)); z.SetThermalReliefSpokeWidth(mm(.18)); z.SetIslandRemovalMode(p.ISLAND_REMOVAL_MODE_ALWAYS); b.Add(z)
 p.ZONE_FILLER(b).Fill(b.Zones()); p.SaveBoard(sys.argv[3], b)
 t = b.GetTracks(); print('tracks', sum(x.GetClass() != 'PCB_VIA' for x in t), 'vias', sum(x.GetClass() == 'PCB_VIA' for x in t))

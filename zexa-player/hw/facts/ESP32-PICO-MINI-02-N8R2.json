@@ -1,0 +1,997 @@
+{
+ "mpn": "ESP32-PICO-MINI-02-N8R2",
+ "manufacturer": "Espressif Systems",
+ "source": {
+  "file": "hw/datasheets/esp32-pico-mini-02_datasheet_en.pdf",
+  "sha256": "96087eb3e6c491a38c7ff3dee5206397fc9aa5795c46eaebeff24f7089d8f1b6",
+  "revision": "v1.8"
+ },
+ "facts": [
+  {
+   "id": "lifecycle",
+   "kind": "note",
+   "parameter": "Lifecycle: Not Recommended For New Designs (NRND)",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 3,
+   "quote": "Not Recommended For New Designs (NRND)"
+  },
+  {
+   "id": "bt_modes",
+   "kind": "note",
+   "parameter": "Bluetooth V4.2 BR/EDR (classic) and Bluetooth LE",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 2,
+   "quote": "Bluetooth V4.2 BR/EDR and Bluetooth LE"
+  },
+  {
+   "id": "memory",
+   "kind": "note",
+   "parameter": "ESP32-PICO-MINI-02-N8R2: 8 MB flash, 2 MB PSRAM, -40 to 85 C",
+   "conditions": "",
+   "min": -40,
+   "typ": null,
+   "max": 85,
+   "unit": "C",
+   "page": 3,
+   "quote": "ESP32-PICO-MINI-02-N8R2 8 MB 2 MB –40 ~ 85 13.2 × 16.6 × 2.4"
+  },
+  {
+   "id": "vdd_abs",
+   "kind": "abs_max",
+   "parameter": "Power supply voltage VDD33",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": 3.6,
+   "unit": "V",
+   "page": 28,
+   "quote": "VDD33 Power supply voltage –0.3 3.6 V"
+  },
+  {
+   "id": "vdd_rec",
+   "kind": "recommended",
+   "parameter": "Power supply voltage VDD33",
+   "conditions": "",
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "unit": "V",
+   "page": 28,
+   "quote": "VDD33 Power supply voltage 3.0 3.3 3.6 V"
+  },
+  {
+   "id": "ivdd_min",
+   "kind": "recommended",
+   "parameter": "Current delivered by external power supply (minimum capability)",
+   "conditions": "",
+   "min": 0.5,
+   "typ": null,
+   "max": null,
+   "unit": "A",
+   "page": 28,
+   "quote": "Current delivered by external power supply 0.5"
+  },
+  {
+   "id": "itx_peak_wifi_b",
+   "kind": "characteristic",
+   "parameter": "Peak TX current, Wi-Fi 802.11b 1 Mbps 19.5 dBm (highest listed). No Bluetooth current figure is given",
+   "conditions": "3.3 V, 25 C, 100% duty; table column is \"Peak (mA)\", not a guaranteed max",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mA",
+   "page": 29,
+   "quote": "802.11b, 20 MHz, 1 Mbps, @19.5 dBm 368",
+   "peak_mA": 368
+  },
+  {
+   "id": "en_rc",
+   "kind": "note",
+   "parameter": "Recommended EN RC delay: R = 10 kohm, C = 1 uF (usual value, adjust to power timing)",
+   "conditions": "",
+   "min": null,
+   "typ": 10,
+   "max": null,
+   "unit": "kohm",
+   "page": 41,
+   "quote": [
+    "recommended setting for the RC delay circuit is usually R = 10 k",
+    "1 µF"
+   ]
+  },
+  {
+   "id": "en_float",
+   "kind": "note",
+   "parameter": "Do not leave EN floating; high enables",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 11,
+   "quote": "Note: Do not leave EN pin floating."
+  },
+  {
+   "id": "en_vil",
+   "kind": "recommended",
+   "parameter": "CHIP_PU low level to shut down (VIL_nRST)",
+   "conditions": "3.3 V, 25 C; row VIL_nRST",
+   "min": null,
+   "typ": null,
+   "max": 0.6,
+   "unit": "V",
+   "page": 29,
+   "quote": "0.6",
+   "visual": true
+  },
+  {
+   "id": "decoupling",
+   "kind": "note",
+   "parameter": "Peripheral schematic: 3V3 has C1 22 uF and C2 0.1 uF; EN has R1 TBD to VDD33, C3 TBD to GND; reset button with C4 0.1 uF and R2 0 ohm",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 41,
+   "quote": [
+    "22uF",
+    "0.1uF",
+    "TBD"
+   ]
+  },
+  {
+   "id": "epad",
+   "kind": "note",
+   "parameter": "Soldering the EPAD is optional; improves thermal performance",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 41,
+   "quote": "Soldering the EPAD to the ground of the base board is not a must"
+  },
+  {
+   "id": "strap_default_GPIO0",
+   "kind": "note",
+   "parameter": "Strapping pin GPIO0 default at reset (internal weak resistor)",
+   "conditions": "Pull-up; MTDI=GPIO12, MTDO=GPIO15 (PDF p.12)",
+   "min": null,
+   "typ": 1,
+   "max": null,
+   "unit": "logic",
+   "page": 13,
+   "quote": "GPIO0 Pull-up 1"
+  },
+  {
+   "id": "strap_default_GPIO2",
+   "kind": "note",
+   "parameter": "Strapping pin GPIO2 default at reset (internal weak resistor)",
+   "conditions": "Pull-down; MTDI=GPIO12, MTDO=GPIO15 (PDF p.12)",
+   "min": null,
+   "typ": 0,
+   "max": null,
+   "unit": "logic",
+   "page": 13,
+   "quote": "GPIO2 Pull-down 0"
+  },
+  {
+   "id": "strap_default_MTDI",
+   "kind": "note",
+   "parameter": "Strapping pin MTDI default at reset (internal weak resistor)",
+   "conditions": "Pull-down; MTDI=GPIO12, MTDO=GPIO15 (PDF p.12)",
+   "min": null,
+   "typ": 0,
+   "max": null,
+   "unit": "logic",
+   "page": 13,
+   "quote": "MTDI Pull-down 0"
+  },
+  {
+   "id": "strap_default_MTDO",
+   "kind": "note",
+   "parameter": "Strapping pin MTDO default at reset (internal weak resistor)",
+   "conditions": "Pull-up; MTDI=GPIO12, MTDO=GPIO15 (PDF p.12)",
+   "min": null,
+   "typ": 1,
+   "max": null,
+   "unit": "logic",
+   "page": 13,
+   "quote": "MTDO Pull-up 1"
+  },
+  {
+   "id": "strap_default_GPIO5",
+   "kind": "note",
+   "parameter": "Strapping pin GPIO5 default at reset (internal weak resistor)",
+   "conditions": "Pull-up; MTDI=GPIO12, MTDO=GPIO15 (PDF p.12)",
+   "min": null,
+   "typ": 1,
+   "max": null,
+   "unit": "logic",
+   "page": 13,
+   "quote": "GPIO5 Pull-up 1"
+  },
+  {
+   "id": "boot_spi",
+   "kind": "note",
+   "parameter": "SPI (normal) boot: GPIO0=1, GPIO2 any",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "logic",
+   "page": 14,
+   "quote": "SPI Boot Mode 1 Any value"
+  },
+  {
+   "id": "boot_dl",
+   "kind": "note",
+   "parameter": "Joint Download Boot: GPIO0=0 and GPIO2=0",
+   "conditions": "Table 6, row Joint Download Boot Mode",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "logic",
+   "page": 14,
+   "quote": "0 0",
+   "visual": true
+  },
+  {
+   "id": "strap_mtdi",
+   "kind": "note",
+   "parameter": "MTDI (GPIO12): 0 = VDD_SDIO from 3.3 V (default), 1 = internal 1.8 V LDO",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 15,
+   "quote": "MTDI = 1, VDD_SDIO pin is powered from internal 1.8 V LDO"
+  },
+  {
+   "id": "io12_low",
+   "kind": "note",
+   "parameter": "IO12 should be kept low when the module is powered on",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 41,
+   "quote": "IO12 should be kept low when the module is powered on."
+  },
+  {
+   "id": "strap_mtdo",
+   "kind": "note",
+   "parameter": "MTDO (GPIO15): 1 = U0TXD boot printing enabled (default), 0 = disabled; with GPIO5 sets SDIO slave timing",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 16,
+   "quote": "the strapping pin MTDO can be used to control the U0TXD Printing"
+  },
+  {
+   "id": "strap_hold",
+   "kind": "timing",
+   "parameter": "Strapping pin hold time after CHIP_PU high",
+   "conditions": "Table 5; setup time tSU min 0 ms",
+   "min": 1,
+   "typ": null,
+   "max": null,
+   "unit": "ms",
+   "page": 14,
+   "quote": "Hold time is the time reserved for the chip to read the strapping",
+   "visual": true
+  },
+  {
+   "id": "not_led_out",
+   "kind": "note",
+   "parameter": "GPIO6 and GPIO11 (in-package flash), GPIO9 and GPIO10 (in-package PSRAM) are not led out",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 12,
+   "quote": [
+    "Pins CMD/IO11 and CLK/IO6 are used for connecting the embedded flash",
+    "SD2/IO9 and SD3/IO10",
+    "These pins are not led out"
+   ]
+  },
+  {
+   "id": "input_only",
+   "kind": "note",
+   "parameter": "6 input-only GPIOs (pins typed I: I34-I39)",
+   "conditions": "",
+   "min": null,
+   "typ": 6,
+   "max": null,
+   "unit": "",
+   "page": 2,
+   "quote": "6 input-only GPIOs"
+  },
+  {
+   "id": "dim_module",
+   "kind": "note",
+   "parameter": "Module width 13.2, length 16.6, height 2.4 (each +/-0.15)",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 42,
+   "quote": [
+    "13.2±0.15",
+    "16.6±0.15",
+    "2.4±0.15"
+   ]
+  },
+  {
+   "id": "dim_antenna",
+   "kind": "note",
+   "parameter": "Antenna area 13.2 wide x 5.4 long at the pin-1-side top edge (5.4 = 16.6 - 11.2, derived)",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": [
+    "Antenna Area",
+    "11.2",
+    "16.6"
+   ]
+  },
+  {
+   "id": "keepout",
+   "kind": "note",
+   "parameter": "Datasheet marks a \"Keepout Zone\" over the antenna; no clearance distances are given. It says base board interference with the antenna should be minimized",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 46,
+   "quote": "The interference of the base board on the module’s antenna performance should be minimized."
+  },
+  {
+   "id": "land_left",
+   "kind": "note",
+   "parameter": "Pads 1-11: x=-5.9, size 0.8(x) x 0.4(y), pitch 0.8, pin 1 at top",
+   "conditions": "mm; top view, antenna toward +y, origin = centre of the 13.2 x 16.6 body. Dimensions from PDF p.45 Figure 14; coordinates read from the official DXF https://www.espressif.com/sites/default/files/modules-dxf/ESP32-PICO-MINI-02%20PCB%20Footprint.dxf sha256 12358fcaa39e2368ead5cbf971ee5490243c85faeb01823a4df374bf12c025a7 (checker cannot verify DXF)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": "Figure 14 land pattern drawing (image); spans 12.6, 11.2, 11, 10.6, 9, 8.4, 5.4, 1.45, 0.6",
+   "visual": true,
+   "pads": {
+    "1": [
+     -5.9,
+     1.3
+    ],
+    "2": [
+     -5.9,
+     0.5
+    ],
+    "3": [
+     -5.9,
+     -0.3
+    ],
+    "4": [
+     -5.9,
+     -1.1
+    ],
+    "5": [
+     -5.9,
+     -1.9
+    ],
+    "6": [
+     -5.9,
+     -2.7
+    ],
+    "7": [
+     -5.9,
+     -3.5
+    ],
+    "8": [
+     -5.9,
+     -4.3
+    ],
+    "9": [
+     -5.9,
+     -5.1
+    ],
+    "10": [
+     -5.9,
+     -5.9
+    ],
+    "11": [
+     -5.9,
+     -6.7
+    ]
+   },
+   "size": [
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "land_bottom",
+   "kind": "note",
+   "parameter": "Pads 12-24: y=-7.6, size 0.4 x 0.8, pitch 0.8, left to right",
+   "conditions": "mm; top view, antenna toward +y, origin = centre of the 13.2 x 16.6 body. Dimensions from PDF p.45 Figure 14; coordinates read from the official DXF https://www.espressif.com/sites/default/files/modules-dxf/ESP32-PICO-MINI-02%20PCB%20Footprint.dxf sha256 12358fcaa39e2368ead5cbf971ee5490243c85faeb01823a4df374bf12c025a7 (checker cannot verify DXF)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": "Figure 14 land pattern drawing (image); spans 12.6, 11.2, 11, 10.6, 9, 8.4, 5.4, 1.45, 0.6",
+   "visual": true,
+   "pads": {
+    "12": [
+     -4.8,
+     -7.6
+    ],
+    "13": [
+     -4.0,
+     -7.6
+    ],
+    "14": [
+     -3.2,
+     -7.6
+    ],
+    "15": [
+     -2.4,
+     -7.6
+    ],
+    "16": [
+     -1.6,
+     -7.6
+    ],
+    "17": [
+     -0.8,
+     -7.6
+    ],
+    "18": [
+     0.0,
+     -7.6
+    ],
+    "19": [
+     0.8,
+     -7.6
+    ],
+    "20": [
+     1.6,
+     -7.6
+    ],
+    "21": [
+     2.4,
+     -7.6
+    ],
+    "22": [
+     3.2,
+     -7.6
+    ],
+    "23": [
+     4.0,
+     -7.6
+    ],
+    "24": [
+     4.8,
+     -7.6
+    ]
+   },
+   "size": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "id": "land_right",
+   "kind": "note",
+   "parameter": "Pads 25-35: x=+5.9, size 0.8 x 0.4, bottom to top",
+   "conditions": "mm; top view, antenna toward +y, origin = centre of the 13.2 x 16.6 body. Dimensions from PDF p.45 Figure 14; coordinates read from the official DXF https://www.espressif.com/sites/default/files/modules-dxf/ESP32-PICO-MINI-02%20PCB%20Footprint.dxf sha256 12358fcaa39e2368ead5cbf971ee5490243c85faeb01823a4df374bf12c025a7 (checker cannot verify DXF)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": "Figure 14 land pattern drawing (image); spans 12.6, 11.2, 11, 10.6, 9, 8.4, 5.4, 1.45, 0.6",
+   "visual": true,
+   "pads": {
+    "25": [
+     5.9,
+     -6.7
+    ],
+    "26": [
+     5.9,
+     -5.9
+    ],
+    "27": [
+     5.9,
+     -5.1
+    ],
+    "28": [
+     5.9,
+     -4.3
+    ],
+    "29": [
+     5.9,
+     -3.5
+    ],
+    "30": [
+     5.9,
+     -2.7
+    ],
+    "31": [
+     5.9,
+     -1.9
+    ],
+    "32": [
+     5.9,
+     -1.1
+    ],
+    "33": [
+     5.9,
+     -0.3
+    ],
+    "34": [
+     5.9,
+     0.5
+    ],
+    "35": [
+     5.9,
+     1.3
+    ]
+   },
+   "size": [
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "land_top",
+   "kind": "note",
+   "parameter": "Pads 36-48: y=+2.2, size 0.4 x 0.8, right to left",
+   "conditions": "mm; top view, antenna toward +y, origin = centre of the 13.2 x 16.6 body. Dimensions from PDF p.45 Figure 14; coordinates read from the official DXF https://www.espressif.com/sites/default/files/modules-dxf/ESP32-PICO-MINI-02%20PCB%20Footprint.dxf sha256 12358fcaa39e2368ead5cbf971ee5490243c85faeb01823a4df374bf12c025a7 (checker cannot verify DXF)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": "Figure 14 land pattern drawing (image); spans 12.6, 11.2, 11, 10.6, 9, 8.4, 5.4, 1.45, 0.6",
+   "visual": true,
+   "pads": {
+    "36": [
+     4.8,
+     2.2
+    ],
+    "37": [
+     4.0,
+     2.2
+    ],
+    "38": [
+     3.2,
+     2.2
+    ],
+    "39": [
+     2.4,
+     2.2
+    ],
+    "40": [
+     1.6,
+     2.2
+    ],
+    "41": [
+     0.8,
+     2.2
+    ],
+    "42": [
+     -0.0,
+     2.2
+    ],
+    "43": [
+     -0.8,
+     2.2
+    ],
+    "44": [
+     -1.6,
+     2.2
+    ],
+    "45": [
+     -2.4,
+     2.2
+    ],
+    "46": [
+     -3.2,
+     2.2
+    ],
+    "47": [
+     -4.0,
+     2.2
+    ],
+    "48": [
+     -4.8,
+     2.2
+    ]
+   },
+   "size": [
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "id": "land_corner",
+   "kind": "note",
+   "parameter": "Corner GND pads 0.7 x 0.7: 50 top-right, 51 bottom-right, 52 bottom-left, 53 top-left",
+   "conditions": "mm; top view, antenna toward +y, origin = centre of the 13.2 x 16.6 body. Dimensions from PDF p.45 Figure 14; coordinates read from the official DXF https://www.espressif.com/sites/default/files/modules-dxf/ESP32-PICO-MINI-02%20PCB%20Footprint.dxf sha256 12358fcaa39e2368ead5cbf971ee5490243c85faeb01823a4df374bf12c025a7 (checker cannot verify DXF)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": "Figure 14 land pattern drawing (image); spans 12.6, 11.2, 11, 10.6, 9, 8.4, 5.4, 1.45, 0.6",
+   "visual": true,
+   "pads": {
+    "50": [
+     5.95,
+     2.25
+    ],
+    "51": [
+     5.95,
+     -7.65
+    ],
+    "52": [
+     -5.95,
+     -7.65
+    ],
+    "53": [
+     -5.95,
+     2.25
+    ]
+   },
+   "size": [
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "id": "land_epad",
+   "kind": "note",
+   "parameter": "Pad 49: 3x3 array of 1.45 x 1.45 squares, pitch 1.975, centred (0,-2.7); top-left square chamfered",
+   "conditions": "mm; top view, antenna toward +y, origin = centre of the 13.2 x 16.6 body. Dimensions from PDF p.45 Figure 14; coordinates read from the official DXF https://www.espressif.com/sites/default/files/modules-dxf/ESP32-PICO-MINI-02%20PCB%20Footprint.dxf sha256 12358fcaa39e2368ead5cbf971ee5490243c85faeb01823a4df374bf12c025a7 (checker cannot verify DXF)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "mm",
+   "page": 45,
+   "quote": "Figure 14 land pattern drawing (image); spans 12.6, 11.2, 11, 10.6, 9, 8.4, 5.4, 1.45, 0.6",
+   "visual": true,
+   "pads": {
+    "49": [
+     [
+      -1.975,
+      -0.725
+     ],
+     [
+      0,
+      -0.725
+     ],
+     [
+      1.975,
+      -0.725
+     ],
+     [
+      -1.975,
+      -2.7
+     ],
+     [
+      0,
+      -2.7
+     ],
+     [
+      1.975,
+      -2.7
+     ],
+     [
+      -1.975,
+      -4.675
+     ],
+     [
+      0,
+      -4.675
+     ],
+     [
+      1.975,
+      -4.675
+     ]
+    ]
+   },
+   "size": [
+    1.45,
+    1.45
+   ]
+  }
+ ],
+ "pins": [
+  {
+   "number": "1, 2, 11, 14, 36-53",
+   "name": "GND",
+   "type": "power",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "GND 1, 2, 11, 14, 36-53 P Ground"
+  },
+  {
+   "number": "3",
+   "name": "3V3",
+   "type": "power",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "3V3 3 P Power supply"
+  },
+  {
+   "number": "4",
+   "name": "I36",
+   "type": "input only (GPIO36)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "I36 4 I GPIO36"
+  },
+  {
+   "number": "5",
+   "name": "I37",
+   "type": "input only (GPIO37)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "I37 5 I GPIO37"
+  },
+  {
+   "number": "6",
+   "name": "I38",
+   "type": "input only (GPIO38)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "I38 6 I GPIO38"
+  },
+  {
+   "number": "7",
+   "name": "I39",
+   "type": "input only (GPIO39)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "I39 7 I GPIO39"
+  },
+  {
+   "number": "9",
+   "name": "I34",
+   "type": "input only (GPIO34)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "I34 9 I GPIO34"
+  },
+  {
+   "number": "10",
+   "name": "I35",
+   "type": "input only (GPIO35)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "I35 10 I GPIO35"
+  },
+  {
+   "number": "8",
+   "name": "EN",
+   "type": "input, chip enable",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": [
+    "EN",
+    "8"
+   ]
+  },
+  {
+   "number": "12",
+   "name": "IO32",
+   "type": "I/O (GPIO32)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "IO32 12 I/O"
+  },
+  {
+   "number": "13",
+   "name": "IO33",
+   "type": "I/O (GPIO33)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 11,
+   "quote": "IO33 13 I/O"
+  },
+  {
+   "number": "15",
+   "name": "IO25",
+   "type": "I/O (GPIO25)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO25 15 I/O"
+  },
+  {
+   "number": "16",
+   "name": "IO26",
+   "type": "I/O (GPIO26)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO26 16 I/O"
+  },
+  {
+   "number": "17",
+   "name": "IO27",
+   "type": "I/O (GPIO27)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO27 17 I/O"
+  },
+  {
+   "number": "18",
+   "name": "IO14",
+   "type": "I/O (GPIO14), MTMS",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO14 18 I/O"
+  },
+  {
+   "number": "19",
+   "name": "IO12",
+   "type": "I/O (GPIO12), strapping MTDI",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO12 19 I/O"
+  },
+  {
+   "number": "20",
+   "name": "IO13",
+   "type": "I/O (GPIO13), MTCK",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO13 20 I/O"
+  },
+  {
+   "number": "21",
+   "name": "IO15",
+   "type": "I/O (GPIO15), strapping MTDO",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO15 21 I/O"
+  },
+  {
+   "number": "22",
+   "name": "IO2",
+   "type": "I/O (GPIO2), strapping",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO2 22 I/O"
+  },
+  {
+   "number": "23",
+   "name": "IO0",
+   "type": "I/O (GPIO0), strapping",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO0 23 I/O"
+  },
+  {
+   "number": "24",
+   "name": "IO4",
+   "type": "I/O (GPIO4)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO4 24 I/O"
+  },
+  {
+   "number": "26",
+   "name": "IO20",
+   "type": "I/O (GPIO20)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO20 26 I/O"
+  },
+  {
+   "number": "27",
+   "name": "IO7",
+   "type": "I/O (GPIO7)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO7 27 I/O"
+  },
+  {
+   "number": "28",
+   "name": "IO8",
+   "type": "I/O (GPIO8)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO8 28 I/O"
+  },
+  {
+   "number": "29",
+   "name": "IO5",
+   "type": "I/O (GPIO5), strapping",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO5 29 I/O"
+  },
+  {
+   "number": "33",
+   "name": "IO19",
+   "type": "I/O (GPIO19)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO19 33 I/O"
+  },
+  {
+   "number": "34",
+   "name": "IO22",
+   "type": "I/O (GPIO22)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO22 34 I/O"
+  },
+  {
+   "number": "35",
+   "name": "IO21",
+   "type": "I/O (GPIO21)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "IO21 35 I/O"
+  },
+  {
+   "number": "25",
+   "name": "NC",
+   "type": "no connect",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "NC 25"
+  },
+  {
+   "number": "32",
+   "name": "NC",
+   "type": "no connect",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "NC 32"
+  },
+  {
+   "number": "30",
+   "name": "RXD0",
+   "type": "I/O (GPIO3, U0RXD)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "RXD0 30 I/O GPIO3"
+  },
+  {
+   "number": "31",
+   "name": "TXD0",
+   "type": "I/O (GPIO1, U0TXD)",
+   "package": "ESP32-PICO-MINI-02",
+   "page": 12,
+   "quote": "TXD0 31 I/O GPIO1"
+  }
+ ],
+ "registers": [],
+ "not_found": [
+  "Bluetooth (BR/EDR or LE) TX/RX current consumption",
+  "Antenna keep-out clearance distances (datasheet defers to ESP32 Hardware Design Guidelines; docs.espressif.com blocked)",
+  "EN R1/C3 values in schematic (marked TBD; text gives 10 kohm / 1 uF)"
+ ]
+}
