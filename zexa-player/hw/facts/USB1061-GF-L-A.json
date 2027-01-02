@@ -1,0 +1,157 @@
+{
+ "mpn": "USB1061-GF-L-A",
+ "manufacturer": "GCT",
+ "source": {
+  "file": "hw/datasheets/usb1061_drawing.pdf",
+  "sha256": "b8950a3b7b7b75e1d4808e353055b6a204483d057ce6404a4a7cca79ffe54e55",
+  "revision": "Rev X (PCN), 05/05/26; stamped OBSOLETE"
+ },
+ "facts": [
+  {
+   "id": "status",
+   "kind": "note",
+   "parameter": "Lifecycle status",
+   "conditions": "Do not design in without user approval",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 1,
+   "quote": "OBSOLETE watermark across drawing",
+   "visual": true
+  },
+  {
+   "id": "type",
+   "kind": "note",
+   "parameter": "Part description",
+   "conditions": "Mid-mount: PCB must be notched per drawing layout",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 1,
+   "quote": [
+    "Mid-Mount, Offset 1.43mm",
+    "USB Plug, Type A"
+   ]
+  },
+  {
+   "id": "shell_len",
+   "kind": "characteristic",
+   "parameter": "Shell/body length, excluding rear solder tails",
+   "conditions": "X.XX +/-0.25",
+   "min": null,
+   "typ": 18.8,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "top view: 18.80",
+   "visual": true
+  },
+  {
+   "id": "tails",
+   "kind": "characteristic",
+   "parameter": "Solder tail length behind shell",
+   "conditions": "",
+   "min": null,
+   "typ": 2.48,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "top view: 2.48",
+   "visual": true
+  },
+  {
+   "id": "shell_w",
+   "kind": "characteristic",
+   "parameter": "Shell width",
+   "conditions": "",
+   "min": null,
+   "typ": 12.0,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "12.00±0.10"
+  },
+  {
+   "id": "shell_t",
+   "kind": "characteristic",
+   "parameter": "Shell thickness",
+   "conditions": "",
+   "min": null,
+   "typ": 4.5,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "4.50±0.10"
+  },
+  {
+   "id": "overall_w",
+   "kind": "characteristic",
+   "parameter": "Overall width over shell stakes",
+   "conditions": "",
+   "min": null,
+   "typ": 12.7,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "12.70±0.15"
+  },
+  {
+   "id": "front_to_peg",
+   "kind": "characteristic",
+   "parameter": "Plug front end to plastic peg centre",
+   "conditions": "",
+   "min": null,
+   "typ": 17.8,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "bottom view: 17.80",
+   "visual": true
+  },
+  {
+   "id": "peg_to_edge",
+   "kind": "characteristic",
+   "parameter": "PCB edge to peg hole centre (recommended layout)",
+   "conditions": "+/-0.05. Derived projection beyond PCB edge = 17.80 - 2.75 = 15.05",
+   "min": null,
+   "typ": 2.75,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "Recommended PCB Layout: 2.75",
+   "visual": true
+  },
+  {
+   "id": "top_above_pcb",
+   "kind": "characteristic",
+   "parameter": "Shell top above PCB mounting surface",
+   "conditions": "Derived shell centre = 3.07 - 4.50/2 = 0.82 above PCB top surface; shell bottom 1.43 below it",
+   "min": null,
+   "typ": 3.07,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "side view: 3.07",
+   "visual": true
+  },
+  {
+   "id": "pcb_t",
+   "kind": "characteristic",
+   "parameter": "Recommended PCB thickness",
+   "conditions": "",
+   "min": null,
+   "typ": 1.2,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "Recommended PCB Thickness: 1.20mm"
+  }
+ ],
+ "pins": [],
+ "registers": [],
+ "not_found": [
+  "Non-obsolete GCT Type-A plug (USB1046 is a receptacle; usb1090 drawing returned 403)"
+ ]
+}

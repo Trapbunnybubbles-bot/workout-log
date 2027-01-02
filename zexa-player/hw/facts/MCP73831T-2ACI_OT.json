@@ -1,0 +1,116 @@
+{
+ "mpn": "MCP73831T-2ACI/OT",
+ "manufacturer": "Microchip",
+ "source": {
+  "file": "hw/datasheets/mcp73831.pdf",
+  "sha256": "75297f2a5235599368381adfb63df2652cc22d757f171f388147b2ab3d32776f",
+  "revision": "DS20001984H"
+ },
+ "facts": [
+  {
+   "id": "vdd_rec",
+   "kind": "characteristic",
+   "parameter": "Input voltage range VDD",
+   "conditions": "DC characteristics table",
+   "min": 3.75,
+   "typ": null,
+   "max": 6,
+   "unit": "V",
+   "page": 3,
+   "quote": "Supply Voltage VDD 3.75 — 6 V"
+  },
+  {
+   "id": "vdd_pin_rec",
+   "kind": "recommended",
+   "parameter": "Supply voltage VDD, pin description",
+   "conditions": "VREG(typ)+0.3 V to 6 V; differs from p3 table minimum 3.75 V",
+   "min": null,
+   "typ": null,
+   "max": 6,
+   "unit": "V",
+   "page": 11,
+   "quote": "A supply voltage of [VREG (typical) + 0.3V] to 6V is"
+  },
+  {
+   "id": "vdd_abs",
+   "kind": "abs_max",
+   "parameter": "VDD",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": 7.0,
+   "unit": "V",
+   "page": 3,
+   "quote": "7.0V"
+  },
+  {
+   "id": "vreg_2",
+   "kind": "characteristic",
+   "parameter": "Regulated output voltage, -2 option",
+   "conditions": "VDD=VREG+1 V, IOUT=10 mA, TA=-5 to 55 C",
+   "min": 4.168,
+   "typ": 4.2,
+   "max": 4.232,
+   "unit": "V",
+   "page": 3,
+   "quote": "Regulated Output Voltage VREG 4.168 4.20 4.232 V MCP7383X-2"
+  },
+  {
+   "id": "ireg_formula",
+   "kind": "note",
+   "parameter": "Fast charge current IREG = 1000 V / RPROG",
+   "conditions": "IREG in mA, RPROG in kohm",
+   "min": null,
+   "typ": 1000,
+   "max": null,
+   "unit": "V",
+   "page": 15,
+   "quote": [
+    "1000V",
+    "RPROG = kOhms",
+    "IREG = milliampere"
+   ]
+  },
+  {
+   "id": "ireg_max",
+   "kind": "note",
+   "parameter": "Maximum programmable charge current",
+   "conditions": "features list",
+   "min": null,
+   "typ": null,
+   "max": 500,
+   "unit": "mA",
+   "page": 1,
+   "quote": "Programmable Charge Current: 15 mA to 500 mA"
+  },
+  {
+   "id": "ireg_2k",
+   "kind": "characteristic",
+   "parameter": "Fast charge current",
+   "conditions": "RPROG = 2.0 k, ensured by design",
+   "min": 450,
+   "typ": 505,
+   "max": 550,
+   "unit": "mA",
+   "page": 3,
+   "quote": [
+    "450 505 550 mA PROG = 2.0 k"
+   ]
+  },
+  {
+   "id": "rprog_range",
+   "kind": "recommended",
+   "parameter": "RPROG range",
+   "conditions": "",
+   "min": 2,
+   "typ": null,
+   "max": 67,
+   "unit": "kohm",
+   "page": 4,
+   "quote": "RPROG 2 — 67 k"
+  }
+ ],
+ "pins": [],
+ "registers": [],
+ "not_found": []
+}

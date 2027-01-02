@@ -1,0 +1,172 @@
+{
+ "mpn": "TLV320DAC3100IRHBR",
+ "manufacturer": "Texas Instruments",
+ "source": {
+  "file": "hw/datasheets/tlv320dac3100.pdf",
+  "sha256": "2881c66e400f5a2aff35e51c4c9e753f61dcacb19ec2a681f3c984a5c2678d62",
+  "revision": "SLAS671C, Feb 2010, rev Jan 2017"
+ },
+ "facts": [
+  {
+   "id": "avdd_rec",
+   "kind": "recommended",
+   "parameter": "AVDD",
+   "conditions": "referenced to AVSS",
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "unit": "V",
+   "page": 7,
+   "quote": "Referenced to AVSS 2.7 3.3 3.6"
+  },
+  {
+   "id": "dvdd_rec",
+   "kind": "recommended",
+   "parameter": "DVDD",
+   "conditions": "referenced to DVSS",
+   "min": 1.65,
+   "typ": 1.8,
+   "max": 1.95,
+   "unit": "V",
+   "page": 7,
+   "quote": "Referenced to DVSS (2) 1.65 1.8 1.95"
+  },
+  {
+   "id": "hpvdd_rec",
+   "kind": "recommended",
+   "parameter": "HPVDD",
+   "conditions": "referenced to HPVSS",
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "unit": "V",
+   "page": 7,
+   "quote": "Referenced to HPVSS (2) 2.7 3.3 3.6"
+  },
+  {
+   "id": "iovdd_rec",
+   "kind": "recommended",
+   "parameter": "IOVDD",
+   "conditions": "referenced to IOVSS",
+   "min": 1.1,
+   "typ": 3.3,
+   "max": 3.6,
+   "unit": "V",
+   "page": 7,
+   "quote": "Referenced to IOVSS (2) 1.1 3.3 3.6"
+  },
+  {
+   "id": "hp_load_min",
+   "kind": "recommended",
+   "parameter": "Headphone load impedance",
+   "conditions": "AC coupled",
+   "min": 16,
+   "typ": null,
+   "max": null,
+   "unit": "ohm",
+   "page": 7,
+   "quote": "Headphone impedance AC coupled to RL 16"
+  },
+  {
+   "id": "avdd_abs",
+   "kind": "abs_max",
+   "parameter": "AVDD to AVSS",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": 3.9,
+   "unit": "V",
+   "page": 7,
+   "quote": "AVDD to AVSS –0.3 3.9 V"
+  },
+  {
+   "id": "dvdd_abs",
+   "kind": "abs_max",
+   "parameter": "DVDD to DVSS",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": 2.5,
+   "unit": "V",
+   "page": 7,
+   "quote": "DVDD to DVSS –0.3 2.5 V"
+  },
+  {
+   "id": "hpvdd_abs",
+   "kind": "abs_max",
+   "parameter": "HPVDD to HPVSS",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": 3.9,
+   "unit": "V",
+   "page": 7,
+   "quote": "HPVDD to HPVSS –0.3 3.9 V"
+  },
+  {
+   "id": "iovdd_abs",
+   "kind": "abs_max",
+   "parameter": "IOVDD to IOVSS",
+   "conditions": "",
+   "min": -0.3,
+   "typ": null,
+   "max": 3.9,
+   "unit": "V",
+   "page": 7,
+   "quote": "IOVDD to IOVSS –0.3 3.9 V"
+  },
+  {
+   "id": "po_hp_32",
+   "kind": "characteristic",
+   "parameter": "Headphone maximum output power",
+   "conditions": "32 ohm, THD+N = -60 dB, AVDD=HPVDD=3.3 V, 25 C",
+   "min": null,
+   "typ": 20,
+   "max": null,
+   "unit": "mW",
+   "page": 8,
+   "quote": "RL = 32 Ω, THD+N = –60 dB 20"
+  },
+  {
+   "id": "po_hp_16",
+   "kind": "characteristic",
+   "parameter": "Headphone maximum output power",
+   "conditions": "16 ohm, THD+N = -60 dB, AVDD=HPVDD=3.3 V, 25 C",
+   "min": null,
+   "typ": 60,
+   "max": null,
+   "unit": "mW",
+   "page": 8,
+   "quote": "RL = 16 Ω, THD+N = –60 dB 60"
+  },
+  {
+   "id": "p_play_stereo48",
+   "kind": "characteristic",
+   "parameter": "Playback power consumption",
+   "conditions": "headphone stereo 48 kHz, DVDD 1.8 V, AVDD=HPVDD=3.3 V, DOSR 128, PRB_P7",
+   "min": null,
+   "typ": 24.28,
+   "max": null,
+   "unit": "mW",
+   "page": 21,
+   "quote": "Power consumption = 24.28 mW"
+  },
+  {
+   "id": "pkg_body",
+   "kind": "note",
+   "parameter": "VQFN-32 (RHB) body size",
+   "conditions": "nominal",
+   "min": null,
+   "typ": 5.0,
+   "max": null,
+   "unit": "mm",
+   "page": 1,
+   "quote": "VQFN (32) 5.00 mm × 5.00 mm"
+  }
+ ],
+ "pins": [],
+ "registers": [],
+ "not_found": [
+  "Playback supply current per rail (only total power given in the pages read)"
+ ]
+}

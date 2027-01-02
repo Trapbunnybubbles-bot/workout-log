@@ -1,0 +1,24 @@
+name,value,tol_plus,tol_minus,source,status
+esp_l,20.5,0.2,0.2,ESP32-S3-MINI-1-N8 mod_length (PDF p.42),CITED
+esp_w,15.4,0.2,0.2,ESP32-S3-MINI-1-N8 mod_width (p.42),CITED
+esp_h,2.4,0.15,0.15,ESP32-S3-MINI-1-N8 mod_height (p.42),CITED
+jack_l,14.5,0.3,0.3,SJ-3523-SMT body_len (p.2),CITED
+jack_w,6,0.5,0.5,SJ-3523-SMT body_w (p.2),CITED
+jack_h,5,0.5,0.5,SJ-3523-SMT body_h (p.2),CITED
+jack_barrel_od,5,0.2,0.2,SJ-3523-SMT barrel_od (p.2),CITED
+jack_barrel_len,2.5,0.1,0.1,SJ-3523-SMT barrel_proj (p.2),CITED
+jack_axis_h,2.5,,,SJ-3523-SMT axis_h (p.2),CITED
+jack_term_w,9,0.3,0.3,SJ-3523-SMT term_w (p.2),CITED
+usb_l,18.8,0.25,0.25,USB1061-GF-L-A shell_len (p.1) OBSOLETE part,CITED
+usb_w,12,0.1,0.1,USB1061-GF-L-A shell_w (p.1),CITED
+usb_t,4.5,0.1,0.1,USB1061-GF-L-A shell_t (p.1),CITED
+usb_projection,15.05,,,"USB1061-GF-L-A peg_to_edge, derived (p.1)",CITED
+usb_top_above_pcb,3.07,,,USB1061-GF-L-A top_above_pcb (p.1),CITED
+pcb_t,1.2,,,USB1061-GF-L-A pcb_t (p.1),CITED
+sd_socket_xyz,14 x 15.2 x 1.83,,,brief; DM3AT drawing not obtained,ASSUMED
+sd_card_xyz,11 x 15 x 0.7,,,placeholder,ASSUMED
+oled_xyz,30 x 11.5 x 1.5,,,"brief, generic module",ASSUMED
+oled_active,22.4 x 5.6,,,"brief, generic module",ASSUMED
+battery_xyz,30.5 x 19 x 3.2,,,sized to space,ASSUMED
+tact_switches,"3 x 3, 4.5 outer / 3.6 centre tall",,,sized to space,ASSUMED
+screw,"M1.6 x 8, head 2.8 x 1.1",,,placeholder,ASSUMED

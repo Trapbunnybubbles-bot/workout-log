@@ -1,0 +1,105 @@
+{
+ "mpn": "ESP32-S3-MINI-1-N8",
+ "manufacturer": "Espressif",
+ "source": {
+  "file": "hw/datasheets/esp32-s3-mini-1_datasheet.pdf",
+  "sha256": "1ec72efff77670f5c7d61eece89550d543c50602871f460a27fbab4889a23159",
+  "revision": "v1.7, 2026-03-02"
+ },
+ "facts": [
+  {
+   "id": "mod_width",
+   "kind": "characteristic",
+   "parameter": "Module width",
+   "conditions": "+/-0.2",
+   "min": null,
+   "typ": 15.4,
+   "max": null,
+   "unit": "mm",
+   "page": 42,
+   "quote": "Figure 10-1: 15.4±0.2",
+   "visual": true
+  },
+  {
+   "id": "mod_length",
+   "kind": "characteristic",
+   "parameter": "Module length (includes antenna)",
+   "conditions": "+/-0.2",
+   "min": null,
+   "typ": 20.5,
+   "max": null,
+   "unit": "mm",
+   "page": 42,
+   "quote": "Figure 10-1: 20.5±0.2",
+   "visual": true
+  },
+  {
+   "id": "mod_height",
+   "kind": "characteristic",
+   "parameter": "Module overall height (PCB + shield can)",
+   "conditions": "+/-0.15",
+   "min": null,
+   "typ": 2.4,
+   "max": null,
+   "unit": "mm",
+   "page": 42,
+   "quote": "Figure 10-1 side view: 2.4±0.15",
+   "visual": true
+  },
+  {
+   "id": "mod_pcb_t",
+   "kind": "characteristic",
+   "parameter": "Module PCB thickness",
+   "conditions": "",
+   "min": null,
+   "typ": 0.8,
+   "max": null,
+   "unit": "mm",
+   "page": 42,
+   "quote": "Figure 10-1 side view: 0.8",
+   "visual": true
+  },
+  {
+   "id": "ant_len",
+   "kind": "characteristic",
+   "parameter": "Antenna area length at the top end of module, full width",
+   "conditions": "",
+   "min": null,
+   "typ": 5.05,
+   "max": null,
+   "unit": "mm",
+   "page": 42,
+   "quote": "Figure 10-1 top view: 5.05",
+   "visual": true
+  },
+  {
+   "id": "ant_keepout",
+   "kind": "note",
+   "parameter": "Antenna keep-out zone on pin diagram",
+   "conditions": "Marked over the antenna end; no base-board clearance distance is given",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 10,
+   "quote": "Keepout Zone"
+  },
+  {
+   "id": "ant_place",
+   "kind": "note",
+   "parameter": "Module placement guidance",
+   "conditions": "Defers to ESP32-S3 Hardware Design Guidelines (not retrieved)",
+   "min": null,
+   "typ": null,
+   "max": null,
+   "unit": "",
+   "page": 46,
+   "quote": "The interference of the base board on the module’s antenna performance should be minimized."
+  }
+ ],
+ "pins": [],
+ "registers": [],
+ "not_found": [
+  "Numeric antenna clearance to base board, metal or enclosure (ESP32-S3 Hardware Design Guidelines not retrieved)"
+ ]
+}

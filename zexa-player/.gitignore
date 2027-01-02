@@ -1,0 +1,5 @@
+# Maker PDFs are copyrighted: re-download from the source in hw/facts
+hw/datasheets/
+# Regenerate with: python3 hw/cad/zexa.py
+hw/cad/out/*.stl
+__pycache__/

@@ -1,0 +1,74 @@
+{
+ "mpn": "AP2112K-3.3TRG1",
+ "manufacturer": "Diodes Incorporated",
+ "source": {
+  "file": "hw/datasheets/ap2112.pdf",
+  "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+  "revision": "DS39724 Rev. 2-2, June 2017"
+ },
+ "facts": [
+  {
+   "id": "vin_rec",
+   "kind": "recommended",
+   "parameter": "Input voltage VIN",
+   "conditions": "",
+   "min": 2.5,
+   "typ": null,
+   "max": 6.0,
+   "unit": "V",
+   "page": 3,
+   "quote": "Supply Voltage 2.5 6.0 V"
+  },
+  {
+   "id": "vin_abs",
+   "kind": "abs_max",
+   "parameter": "Power supply voltage VCC",
+   "conditions": "",
+   "min": null,
+   "typ": null,
+   "max": 6.5,
+   "unit": "V",
+   "page": 3,
+   "quote": "Power Supply Voltage 6.5 V"
+  },
+  {
+   "id": "iout_max",
+   "kind": "characteristic",
+   "parameter": "Maximum output current",
+   "conditions": "3.3 V version, VIN=4.3 V, VOUT 3.251 to 3.350 V",
+   "min": 600,
+   "typ": null,
+   "max": null,
+   "unit": "mA",
+   "page": 8,
+   "quote": "VIN = 4.3V, VOUT = 3.251V to 3.350V 600 — — mA"
+  },
+  {
+   "id": "vdrop_600",
+   "kind": "characteristic",
+   "parameter": "Dropout voltage",
+   "conditions": "IOUT=600 mA, 3.3 V version, 25 C",
+   "min": null,
+   "typ": 250,
+   "max": 400,
+   "unit": "mV",
+   "page": 8,
+   "quote": "IOUT = 600mA — 250 400"
+  },
+  {
+   "id": "iq",
+   "kind": "characteristic",
+   "parameter": "Quiescent current",
+   "conditions": "VIN=4.3 V, IOUT=0",
+   "min": null,
+   "typ": 55,
+   "max": 80,
+   "unit": "µA",
+   "page": 8,
+   "quote": "VIN = 4.3V, IOUT = 0mA — 55 80 µA"
+  }
+ ],
+ "pins": [],
+ "registers": [],
+ "not_found": []
+}
