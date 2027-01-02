@@ -36,9 +36,9 @@ M = {"shell_top": mat("shell", (0.030, 0.034, 0.042), .55, .36, .15),
      "oled": mat("oledpcb", (0.01, 0.02, 0.06), 0, .3), "sd_socket": mat("sock", (0.6, 0.61, 0.62), 1, .3),
      "switches": mat("sw", (0.55, 0.55, 0.56), .9, .35), "screws": mat("screw", (0.5, 0.5, 0.52), 1, .25),
      "battery": mat("batt", (0.55, 0.57, 0.6), .8, .35), "esp32": mat("esp", (0.62, 0.63, 0.64), 1, .3)}
-EXPLODE = {"logo": 46, "window": 42, "ring": 42, "center_button": 50, "shell_top": 30, "jack": 0, "esp32": 9,
-           "usb_plug": 0, "pcb": 0, "sd_card": 0, "battery": -14, "shell_bottom": -30, "screws": -42,
-           "oled": 20, "switches": 9, "sd_socket": 0}
+EXPLODE = {"logo": 46, "window": 42, "ring": 42, "center_button": 50, "shell_top": 30, "jack": 0, "esp32": -9,
+           "usb_plug": 0, "pcb": 0, "sd_card": -5, "battery": 9, "shell_bottom": -30, "screws": -42,
+           "oled": 19, "switches": 9, "sd_socket": -5}
 objs = {}
 for n, m in M.items():
     p = os.path.join(OUT, n + ".stl")

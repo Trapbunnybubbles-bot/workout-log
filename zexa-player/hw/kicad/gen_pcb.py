@@ -41,7 +41,7 @@ for m in re.finditer(r'\(comp\s+\(ref "([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(foot
     for fn, fv in re.findall(r'\(field \(name "(Description|Datasheet|MPN)"\) "([^"]*)"\)', re.sub(r'\s+', ' ', mid).replace('( ', '(')): f.SetField(fn, fv); f.GetField(fn).SetVisible(False)
     if ref not in P: print('UNPLACED', ref); P[ref] = (len(P) * 2, 25, 0, 'F')
     put(f, *P[ref])
-    own = {'U5': 'ESP32-MINI-1', 'J3': 'SJ-3523-SMT', 'J1': 'USB1061'}.get(ref)
+    own = {'U5': 'ESP32-MINI-1', 'J3': 'SJ-3523-SMT', 'J1': 'USB1061', 'U8': 'USB2244'}.get(ref)
     if own:
         f.Models().clear(); m3 = p.FP_3DMODEL(); m3.m_Filename = '${KIPRJMOD}/zexa.3dshapes/' + own + '.step'; f.Models().push_back(m3)
 for i, (x, y) in enumerate([(x, s * 8.0) for x in (9.6, X1 - 7) for s in (1, -1)]):
