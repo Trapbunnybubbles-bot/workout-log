@@ -1,8 +1,8 @@
 # Zexa circuit, run by gen_sch.py. Nets are written as pin: net.
 g = 2.54
 # ---------------- 1 USB ----------------
-block('USB plug and ESD', 12, 14, 118, 82, 'USB1061 is OBSOLETE: pick a current mid-mount plug before ordering.')
-part('Connector', 'USB_A', 'J1', 'USB-A plug', 30.48, 45.72, {'1': 'VBUS', '2': 'USB_CON_N', '3': 'USB_CON_P', '4': 'GND', 'SH': '-'}, fp='Zexa:USB_A_Plug_GCT_USB1061_MidMount', extra={'MPN': 'USB1061-GF-L-A'}, rp=(25.4, 34.5, 'left'), vp=(25.4, 36.8, 'left'))
+block('USB plug and ESD', 12, 14, 118, 82, 'J1 sits over the board edge and solders through the board.')
+part('Connector', 'USB_A', 'J1', 'USB-A plug', 30.48, 45.72, {'1': 'VBUS', '2': 'USB_CON_N', '3': 'USB_CON_P', '4': 'GND', 'SH': '-'}, fp='Zexa:USB_A_Plug_SameSky_UP2-AH-TH', extra={'MPN': 'UP2-AH-1-TH'}, rp=(25.4, 34.5, 'left'), vp=(25.4, 36.8, 'left'))
 wire((27.94, 55.88), (27.94, 58.42), (30.48, 58.42)); junction(30.48, 58.42)
 part('Power_Protection', 'USBLC6-2SC6', 'U1', 'USBLC6-2SC6', 78.74, 43.18, {'1': 'USB_CON_P', '3': 'USB_CON_N', '6': 'USB_DP', '4': 'USB_DM', '5': 'VBUS', '2': 'GND'}, fp='Package_TO_SOT_SMD:SOT-23-6', rp=(83.8, 50.8, 'left'), vp=(83.8, 53.2, 'left'))
 # ---------------- 2 charger and power path ----------------

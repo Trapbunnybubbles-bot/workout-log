@@ -17,7 +17,7 @@ It plugs straight into a USB-A port to charge and to load music.
 | 1.8 V LDO (DAC core, DVDD 1.65-1.95 V) | Diodes AP2112K-1.8TRG1 (same family and package as the 3.3 V part) |
 | microSD socket | Hirose DM3AT-SF-PEJM5 |
 | 3.5 mm jack | Same Sky SJ-3523-SMT |
-| USB plug | USB Type-A 2.0 male. GCT USB1061-GF-L-A is the cited geometry reference only: it is OBSOLETE, pick a current part before ordering |
+| USB plug | Same Sky UP2-AH-1-TH, USB 2.0 Type-A, through hole, sits over the board edge |
 | Display | 0.91 in 128x32 OLED, generic (ASSUMED) |
 | Battery | 1S LiPo pouch, as large as fits (ASSUMED) |
 

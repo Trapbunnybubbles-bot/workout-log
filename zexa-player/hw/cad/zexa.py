@@ -21,7 +21,7 @@ SEAM_R, CAP_GAP = 0.4, 0.15
 ESP = (13.2, 19.0, 2.4); ESP_PCB, ESP_ANT = 0.8, 5.4   # ESP32-MINI-1 across the board, antenna at +Y
 JACK = (14.5, 6.0, 5.0); JACK_BARREL, JACK_OD, JACK_ID, JACK_AXIS = 2.5, 5.0, 3.6, 2.5
 JACK_TERM_W, JACK_TERM_REAR = 9.0, 2.0
-USB = (18.8, 12.0, 4.5); USB_PROJ, USB_TOP, PCB_T = 15.05, 3.07, 1.2
+USB = (18.8, 12.0, 4.5); USB_PROJ, USB_TOP, PCB_T = 15.05, 3.20, 1.2
 # ---- ASSUMED placeholders ----
 SDS = (14.0, 15.2, 1.83)          # microSD socket
 CARD = (11.0, 15.0, 0.7)          # microSD card, contact-end thickness
@@ -152,7 +152,7 @@ P["center_button"] = btn.cut(cq.Workplane("XY").sphere(Rs).rotate((0, 0, 0), (1,
 
 # ---- internals ----
 pcb = box(PCB_X0, PCB_X1, -PCB_HW, PCB_HW, Z_PB, Z_PT).edges("|Z and >X").fillet(6.4)
-# the plug's rear 3 mm sits on top of the board (GCT drawing): straight edge, no notch
+# the plug's rear 3 mm sits on top of the board (Same Sky drawing): straight edge, no notch
 for x, y in SCREWS:
     pcb = pcb.cut(cyl(x, y, SHANK, 0, T))
 P["pcb"] = pcb

@@ -21,11 +21,14 @@ def done(f, ry, vy):
     f.Reference().SetPosition(V(0, ry)); f.Value().SetPosition(V(0, vy)); f.Value().SetLayer(p.F_Fab)
     for t in (f.Reference(), f.Value()): t.SetTextSize(V(.8, .8)); t.SetTextThickness(mm(.12))
     IO.FootprintSave(H, f)
-# GCT USB1061 drawing, sheet 1, "Recommended PCB Layout". Origin: board edge, centre line; board is at -y, plug points to +y.
-f = new('USB_A_Plug_GCT_USB1061_MidMount', 'GCT USB1061 USB-A plug, mid-mount, 1.2 mm board, board edge at y=0. From drawing dated 2014-12-02. OBSOLETE part')
-for n, x in (('4', -3.5), ('3', -1), ('2', 1), ('1', 3.5)): pad(f, n, x, -5.5, 1.2, 2.3)
-for s in (-1, 1): pad(f, 'SH', 5.85 * s, -2.75, 1.2, 3.0, 'slot', (.7, 2.5)); pad(f, '', 2.25 * s, -2.75, 1.1, 1.1, 'np', (1.1, 1.1))
-rect(f, -6, -3.75, 6, 15.05, p.F_Fab); poly(f, [(-4.4, -6.9), (4.4, -6.9), (4.4, -4.5), (6.7, -4.5), (6.7, 15.3), (-6.7, 15.3), (-6.7, -4.5), (-4.4, -4.5)], p.F_CrtYd); done(f, -7.6, 5)
+# Same Sky UP2-AH-TH datasheet rev 1.07, page 2, "Recommended PCB Layout". Origin: board edge, centre line; board is at -y, plug points to +y.
+# Front face to locating pegs is 17.58; the board edge sits 15.05 behind the front face, under the plug's raised rear step (starts at 14.75).
+f = new('USB_A_Plug_SameSky_UP2-AH-TH', 'Same Sky UP2-AH-1-TH / UP2-AH-4-TH USB 2.0 A plug, over the board edge, through hole. Board edge at y=0')
+f.SetAttributes(p.FP_THROUGH_HOLE)
+PEG = 17.58 - 15.05
+for n, x in (('4', -3.5), ('3', -1), ('2', 1), ('1', 3.5)): pad(f, n, x, -PEG - 2.0, 1.6, 1.6, 'slot', (1.0, 1.0))
+for s in (-1, 1): pad(f, 'SH', 5.85 * s, -PEG - .2, 1.7, 2.9, 'slot', (1.0, 2.2)); pad(f, '', 2.25 * s, -PEG, 1.0, 1.0, 'np', (1.0, 1.0))
+rect(f, -6, -3.75, 6, 15.05, p.F_Fab); poly(f, [(-4.6, -5.6), (4.6, -5.6), (4.6, -4.5), (6.95, -4.5), (6.95, 15.3), (-6.95, 15.3), (-6.95, -4.5), (-4.6, -4.5)], p.F_CrtYd); done(f, -7.6, 5)
 for n in (2, 4):
     f = new(f'WirePads_1x0{n}', f'{n} solder pads for wires, 1.0 x 1.8 mm, 1.6 mm pitch')
     for i in range(n): pad(f, str(i + 1), 0, 1.6 * (i - (n - 1) / 2), 1.8, 1.0)

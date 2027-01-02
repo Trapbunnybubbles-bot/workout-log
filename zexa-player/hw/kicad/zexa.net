@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/work/kicad/zexa.kicad_sch")
-		(date "2027-01-02T18:08:08")
+		(date "2027-01-02T18:41:18")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -2163,13 +2163,13 @@
 		(comp
 			(ref "J1")
 			(value "USB-A plug")
-			(footprint "Zexa:USB_A_Plug_GCT_USB1061_MidMount")
+			(footprint "Zexa:USB_A_Plug_SameSky_UP2-AH-TH")
 			(description "USB Type A connector")
 			(fields
 				(field
-					(name "MPN") "USB1061-GF-L-A")
+					(name "MPN") "UP2-AH-1-TH")
 				(field
-					(name "Footprint") "Zexa:USB_A_Plug_GCT_USB1061_MidMount")
+					(name "Footprint") "Zexa:USB_A_Plug_SameSky_UP2-AH-TH")
 				(field
 					(name "Datasheet")
 				)
@@ -2183,7 +2183,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "USB1061-GF-L-A")
+				(value "UP2-AH-1-TH")
 			)
 			(property
 				(name "Sheetname")
