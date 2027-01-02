@@ -3,3 +3,4 @@ hw/datasheets/
 # Regenerate with: python3 hw/cad/zexa.py
 hw/cad/out/*.stl
 __pycache__/
+*.kicad_prl

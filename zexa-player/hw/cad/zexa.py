@@ -27,7 +27,8 @@ SDS = (14.0, 15.2, 1.83)          # microSD socket
 CARD = (11.0, 15.0, 0.7)          # microSD card, contact-end thickness
 OLED = (30.0, 11.5, 1.5); ACTIVE = (22.4, 5.6)
 BATT = (30.5, 19.0, 3.2)          # LiPo pouch
-SW = 3.0                          # tact switch, square
+SW = (3.0, 2.5, 1.6)              # Omron B3U-1000P, plan size from the KiCad footprint, height ASSUMED
+POST_GAP = 0.1
 # ---- Z stack, bottom to top ----
 ESP_GAP, JACK_GAP = 0.3, 0.5      # jack housing height tolerance is +/-0.5
 Z_PB = WALL + ESP_GAP + ESP[2]    # PCB bottom 4.2
@@ -44,7 +45,7 @@ PCB_X0, PCB_X1, PCB_HW = 1.8, L - 2.6, 9.9
 OLED_X, WIN = 25.0, (28.0, 9.6, 1.4); WIN_R, WIN_CLR = 3.0, 0.1
 RING_X, RING_OD, RING_ID, CLR_BTN, PROUD = 51.5, 15.0, 7.2, 0.2, 0.4
 ESP_X0, BATT_X0, SD_X = 12.2, 12.2, 51.0
-CARD_OUT = 0.8
+CARD_OUT = -1.48              # inserted card sits this far inside the outer face; push-push socket
 SCREWS = [(x, s * 8.0) for x in (9.6, L - 9.6) for s in (1, -1)]
 BOSS_D, PILOT, SHANK, HEAD_D, CBORE, CB_DEP, SCR_L = 3.8, 1.3, 1.9, 2.8, 3.2, 1.3, 8.0
 LIP_T, LIP_CLR, LIP_UP = 0.8, 0.1, 1.5
@@ -99,7 +100,8 @@ Z_CARD = Z_PB - SDS[2] / 2 - CARD[2] / 2
 slot = box(SD_X - 6, SD_X + 6, -W / 2 - 1, -W / 2 + WALL + .3, Z_CARD - .3, Z_CARD + CARD[2] + .3).edges("|Y").fillet(.5)
 LED = (37.0, 3.7)
 led = cq.Workplane("XZ").center(*LED).circle(.5).extrude(-5).translate((0, W / 2 - 3.5, 0))
-P["shell_bottom"] = bot.cut(slot).cut(led)
+scoop = cyl(SD_X, -W / 2 - 5.2, 15, 0, SPLIT - .6).intersect(box(0, L, -20, 20, 1.2, SPLIT))
+P["shell_bottom"] = bot.cut(scoop).cut(slot).cut(led)
 
 # ---- top shell ----
 top = hull.intersect(box(-1, 200, -50, 50, SPLIT, 50))
@@ -138,15 +140,17 @@ P["usb_cap"] = cap
 P["window"] = window(0, T - WIN[2], T)
 ring = cyl(RING_X, 0, RING_OD, Z_IN - .9, T + PROUD).faces(">Z").edges().fillet(.6)
 ring = ring.union(cyl(RING_X, 0, RING_OD + 1.8, Z_IN - .9, Z_IN - .25)).cut(cyl(RING_X, 0, RING_ID, 0, 30))
+for dx, dy in ((6.5, 0), (-6.5, 0), (0, 6.5), (0, -6.5)):   # posts that press the switches
+    ring = ring.union(cyl(RING_X + dx, dy, 1.4, Z_PT + SW[2] + POST_GAP, Z_IN - .5))
 P["ring"] = ring.faces(">Z").edges("%CIRCLE").edges(cq.selectors.RadiusNthSelector(0)).fillet(.3)
 btn = cyl(RING_X, 0, RING_ID - 2 * CLR_BTN, Z_IN - 1.8, T + PROUD).faces(">Z").edges().fillet(.35)
-btn = btn.union(cyl(RING_X, 0, RING_ID + 1.4, Z_IN - 1.8, Z_IN - 1.2))
+btn = btn.union(cyl(RING_X, 0, RING_ID + 1.4, Z_IN - 1.8, Z_IN - 1.2)).union(cyl(RING_X, 0, 1.4, Z_PT + SW[2] + POST_GAP, Z_IN - 1.5))
 Rs = 14.0                                                   # dish 0.3 deep
 P["center_button"] = btn.cut(cq.Workplane("XY").sphere(Rs).rotate((0, 0, 0), (1, 0, 0), 90).translate((RING_X, 0, T + PROUD - .3 + Rs)))
 
 # ---- internals ----
 pcb = box(PCB_X0, PCB_X1, -PCB_HW, PCB_HW, Z_PB, Z_PT).edges("|Z and >X").fillet(6.4)
-pcb = pcb.cut(box(0, UX0 + USB[0] + .2, -USB[1] / 2 - .2, USB[1] / 2 + .2, 0, T))
+# the plug's rear 3 mm sits on top of the board (GCT drawing): straight edge, no notch
 for x, y in SCREWS:
     pcb = pcb.cut(cyl(x, y, SHANK, 0, T))
 P["pcb"] = pcb
@@ -154,8 +158,9 @@ z0, z1, h, e = Z_USB - USB[2] / 2, Z_USB + USB[2] / 2, USB[1] / 2, UX0 + USB[0]
 plug = box(UX0, e, -h, h, z0, z1).edges("|X").fillet(.5).cut(box(UX0 - 1, e - 1, -h + .3, h - .3, z0 + .3, z1 - .3))
 for s in (1, -1):
     plug = plug.cut(box(UX0 + 5.2, UX0 + 7.7, s * 2.9 - 1.1, s * 2.9 + 1.1, z0 - 1, z1 + 1))
-P["usb_plug"] = plug
-P["usb_tongue"] = box(UX0 + .4, e - 1, -h + .35, h - .35, z0 + .35, z0 + 2.2)   # insulator, look only
+over_pcb = box(PCB_X0 - .25, e + 1, -20, 20, 0, Z_PT)
+P["usb_plug"] = plug.cut(over_pcb)
+P["usb_tongue"] = box(UX0 + .4, e - 1, -h + .35, h - .35, z0 + .35, z0 + 2.2).cut(over_pcb)   # insulator, look only
 c = None
 for y in (-3.5, -1, 1, 3.5):
     b = box(UX0 + (1.2 if abs(y) > 2 else 2.2), UX0 + 9, y - .5, y + .5, z0 + 2.2, z0 + 2.3)
@@ -169,15 +174,17 @@ jack = jack.union(box(jx - JACK[0] - JACK_TERM_REAR, jx - JACK[0] + .1, -1, 1, Z
 P["jack"] = jack.cut(xcyl(0, Z_JACK, JACK_ID, jx - 13, L + 1))
 ycard = -W / 2 - CARD_OUT
 P["sd_card"] = box(SD_X - 5.5, SD_X + 5.5, ycard, ycard + CARD[1], Z_CARD, Z_CARD + CARD[2]).edges("|Z").fillet(.8)
-P["sd_socket"] = box(SD_X - SDS[0] / 2, SD_X + SDS[0] / 2, -PCB_HW, -PCB_HW + SDS[1], Z_PB - SDS[2], Z_PB).cut(
+P["sd_socket"] = box(SD_X - SDS[0] / 2, SD_X + SDS[0] / 2, -9.35, -9.35 + SDS[1], Z_PB - SDS[2], Z_PB).cut(
     box(SD_X - 5.6, SD_X + 5.6, -20, ycard + CARD[1] + .8, Z_CARD - .1, Z_CARD + CARD[2] + .1))
 P["battery"] = box(BATT_X0, BATT_X0 + BATT[0], -BATT[1] / 2, BATT[1] / 2, Z_BATT, Z_BATT + BATT[2]).edges("|X").fillet(1.0)
 P["oled"] = box(OLED_X - OLED[0] / 2, OLED_X + OLED[0] / 2, -OLED[1] / 2, OLED[1] / 2, Z_OLED, Z_OLED + OLED[2])
 P["esp32"] = box(ESP_X0, ESP_X0 + ESP[0], -ESP[1] / 2, ESP[1] / 2, Z_PB - ESP_PCB, Z_PB).union(
     box(ESP_X0 + .6, ESP_X0 + ESP[0] - ESP_ANT - .3, -ESP[1] / 2 + .6, ESP[1] / 2 - .6, Z_PB - ESP[2], Z_PB - ESP_PCB))
-sw = box(RING_X - 1.5, RING_X + 1.5, -1.5, 1.5, Z_PT, Z_IN - 1.9)
-for dx, dy in ((6.5, 0), (-6.5, 0), (0, 6.5), (0, -6.5)):
-    sw = sw.add(box(RING_X + dx - SW / 2, RING_X + dx + SW / 2, dy - SW / 2, dy + SW / 2, Z_PT, Z_IN - 1.0))
+sw = None
+for dx, dy in ((0, 0), (6.5, 0), (-6.5, 0), (0, 6.5), (0, -6.5)):
+    a, b_ = (SW[1], SW[0]) if dx else (SW[0], SW[1])
+    s = box(RING_X + dx - a / 2, RING_X + dx + a / 2, dy - b_ / 2, dy + b_ / 2, Z_PT, Z_PT + SW[2])
+    sw = s if sw is None else sw.add(s)
 P["switches"] = sw
 scr = None
 for x, y in SCREWS:

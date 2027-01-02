@@ -15,10 +15,11 @@ usb_t,4.5,0.1,0.1,USB1061-GF-L-A shell_t (p.1),CITED
 usb_projection,15.05,,,"USB1061-GF-L-A peg_to_edge, derived (p.1)",CITED
 usb_top_above_pcb,3.07,,,USB1061-GF-L-A top_above_pcb (p.1),CITED
 pcb_t,1.2,,,USB1061-GF-L-A pcb_t (p.1),CITED
-sd_socket_xyz,14 x 15.2 x 1.83,,,brief; DM3AT drawing not obtained,ASSUMED
 sd_card_xyz,11 x 15 x 0.7,,,placeholder,ASSUMED
 oled_xyz,30 x 11.5 x 1.5,,,"brief, generic module",ASSUMED
 oled_active,22.4 x 5.6,,,"brief, generic module",ASSUMED
 battery_xyz,30.5 x 19 x 3.2,,,sized to space,ASSUMED
-tact_switches,"3 x 3, 4.5 outer / 3.6 centre tall",,,sized to space,ASSUMED
 screw,"M1.6 x 8, head 2.8 x 1.1",,,placeholder,ASSUMED
+tact_switches,3.0 x 2.5 x 1.6,,,"B3U-1000P, plan from KiCad footprint, height not cited",ASSUMED
+sd_socket_xyz,14 x 15.2 x 1.83,,,"plan and position from KiCad DM3AT footprint, height not cited",ASSUMED
+sd_card_recess,1.48,,,"inserted card end to outer face, from KiCad DM3AT footprint",ASSUMED
