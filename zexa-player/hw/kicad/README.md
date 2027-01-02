@@ -11,7 +11,7 @@ Checks (KiCad 10.0.9): ERC 0 violations; DRC 0 errors, 0 unrouted, 0 schematic m
 - U5 has no USB, so U8 (USB2244) makes the microSD card appear as a USB drive.
 - +3V3SD (U7) feeds the card and U8, and is off in sleep.
 
-## Firmware must
+## Firmware must (done in `../../firmware`, untested on hardware)
 - Hold RD_nRST low while playing. On USB_DET: float the card pins, power-cycle +3V3SD, then release RD_nRST. Reverse on unplug.
 - Use the card in 1-bit SDMMC slot 1 (IO14, IO15, IO2). Leave IO13 unconnected: the driver drives it high.
 - Ignore SD_DET while +3V3SD is off.
